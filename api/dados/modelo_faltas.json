@@ -1,0 +1,141 @@
+{
+ "nome": "VezCerta - previsão de falta em agendamento",
+ "tipo": "regressao_logistica",
+ "treinado_em": "2026-12-21T20:14:39",
+ "dados_treino": "agendamentos fictícios solicitados em 2023–2024",
+ "dados_teste": "agendamentos fictícios solicitados em 2025",
+ "periodo_treino": "2023–2024",
+ "ano_teste": 2025,
+ "metricas": {
+  "auc": 0.66,
+  "auc_modelo_arvores_referencia": 0.658,
+  "taxa_falta_geral_pct": 22.3,
+  "top20_captura_faltas_pct": 33.9,
+  "top20_taxa_falta_pct": 37.7
+ },
+ "limiares": {
+  "alto": 0.2963,
+  "medio": 0.2097
+ },
+ "intercepto": -0.42898,
+ "categoricas": {
+  "especialidade": {
+   "CARDIOLOGIA": -0.19179,
+   "CIRURGIA": -0.2638,
+   "DERMATOLOGIA": 0.34812,
+   "ENDOCRINOLOGIA": -0.06086,
+   "FISIOTERAPIA": -0.53945,
+   "GINECOLOGIA": 0.12743,
+   "MAMOGRAFIA": -0.11872,
+   "NEUROLOGIA": -0.06544,
+   "NUTRIÇÃO": 0.41473,
+   "ODONTOLOGIA": 0.1199,
+   "OFTALMOLOGIA": -0.6507,
+   "ORTOPEDIA": 0.05528,
+   "OTORRINOLARINGOLOGIA": 0.05357,
+   "PSICOLOGIA": 0.28853,
+   "PSIQUIATRIA": 0.12819,
+   "REABILITAÇÃO": -0.18329,
+   "ULTRASSONOGRAFIA": 0.1873,
+   "UROLOGIA": -0.07722
+  },
+  "procedimento_tipo": {
+   "CIRURGIA": -0.2638,
+   "CONSULTA": -0.233,
+   "EXAME": 0.06858
+  },
+  "risco": {
+   "AMARELO": 0.0119,
+   "AZUL": -0.18939,
+   "VERDE": 0.03029,
+   "VERMELHO": -0.28102
+  },
+  "faixa_etaria": {
+   "0-14": -0.01145,
+   "15-29": 0.22433,
+   "30-44": 0.09694,
+   "45-59": -0.08847,
+   "60-74": -0.3359,
+   "75+": -0.31367
+  },
+  "sexo": {
+   "FEMININO": -0.21797,
+   "MASCULINO": -0.21025
+  },
+  "tipo_vaga": {
+   "PRIMEIRA VEZ": 0.00857,
+   "RETORNO": -0.43679
+  }
+ },
+ "numericas": {
+  "hist_agendamentos_log": {
+   "peso": -0.02654,
+   "media": 0.471888,
+   "desvio": 0.555598
+  },
+  "hist_taxa_falta": {
+   "peso": 0.22056,
+   "media": 0.198726,
+   "desvio": 0.103859
+  },
+  "hist_primeira_vez": {
+   "peso": 0.01103,
+   "media": 0.523584,
+   "desvio": 0.499445
+  }
+ },
+ "suavizacao_taxa": {
+  "taxa_base": 0.19,
+  "peso": 2
+ },
+ "limite_hist_agendamentos": 50,
+ "rotulos": {
+  "especialidade": "Especialidade",
+  "procedimento_tipo": "Tipo de procedimento",
+  "risco": "Classificação de risco",
+  "faixa_etaria": "Faixa etária",
+  "sexo": "Sexo",
+  "tipo_vaga": "Tipo de vaga",
+  "hist_agendamentos_log": "Nº de agendamentos anteriores",
+  "hist_taxa_falta": "Taxa de faltas anteriores",
+  "hist_primeira_vez": "Primeiro agendamento no sistema"
+ },
+ "importancia": [
+  {
+   "variavel": "Especialidade",
+   "efeito": 1.065
+  },
+  {
+   "variavel": "Taxa de faltas anteriores",
+   "efeito": 0.775
+  },
+  {
+   "variavel": "Faixa etária",
+   "efeito": 0.56
+  },
+  {
+   "variavel": "Tipo de vaga",
+   "efeito": 0.445
+  },
+  {
+   "variavel": "Tipo de procedimento",
+   "efeito": 0.332
+  },
+  {
+   "variavel": "Classificação de risco",
+   "efeito": 0.311
+  },
+  {
+   "variavel": "Nº de agendamentos anteriores",
+   "efeito": 0.077
+  },
+  {
+   "variavel": "Primeiro agendamento no sistema",
+   "efeito": 0.022
+  },
+  {
+   "variavel": "Sexo",
+   "efeito": 0.008
+  }
+ ]
+}

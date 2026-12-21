@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vezcerta-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: VEZCERTA_JWT_SECRET
+        generateValue: true
+      - key: VEZCERTA_USUARIO
+        value: avaliador
+      - key: VEZCERTA_SENHA
+        value: vezcerta2026

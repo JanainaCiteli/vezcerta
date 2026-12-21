@@ -1,0 +1,9 @@
+---
+# Implantação na HostGator (cPanel > Git Version Control > "Implantar commit HEAD").
+# Copia só o painel estático para o site; o resto do repositório não é publicado.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home4/jana1702/public_html/
+    - /bin/cp dashboard/index.html $DEPLOYPATH
+    - /bin/cp dashboard/dados.js $DEPLOYPATH
+    - /bin/cp dashboard/config.js $DEPLOYPATH

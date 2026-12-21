@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VezCerta · A vez certa para quem não pode esperar</title>
+<meta name="description" content="VezCerta: apoio à regulação ambulatorial do SUS com previsão de faltas e fila de prioridade por risco.">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --ring: rgba(11, 11, 11, 0.10);
+    --series: #257de0;
+    --series-wash: rgba(37, 125, 224, 0.10);
+    --track: #cce3fd;
+    --vermelho: #dc3c3d;
+    --amarelo: #f2a600;
+    --verde: #008a17;
+    --azul: #257de0;
+    --critical: #dc3c3d;
+    --warning: #fbb315;
+    --good: #0aac23;
+    --success-text: #006c10;
+    --brand: #0e3d7e;
+    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--font); background: var(--page); color: var(--ink); line-height: 1.5; overflow-wrap: break-word; }
+  a { color: var(--brand); }
+  header.topo { background: var(--brand); color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  section { scroll-margin-top: 84px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  .logo { font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+  .logo small { display: block; font-size: 13px; font-weight: 400; opacity: .85; }
+  nav { display: flex; gap: 4px; }
+  nav a { color: #fff; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; opacity: .92; white-space: nowrap; }
+  nav a:hover, nav a.ativo { opacity: 1; background: rgba(255,255,255,.15); }
+  .api-status { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.15); white-space: nowrap; }
+  .api-status::before { content: "●"; margin-right: 6px; }
+  .api-status.on::before { color: #53c556; }
+  .api-status.off::before { color: #fbb315; }
+
+  section { padding: 36px 0 8px; }
+  h1 { font-size: clamp(22px, 5.5vw, 30px); line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: clamp(19px, 4.5vw, 22px); margin: 0 0 6px; }
+  h3 { font-size: 16px; margin: 0 0 2px; }
+  .sub { color: var(--ink-2); margin: 0 0 18px; max-width: 760px; }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+  .grid { display: grid; gap: 16px; }
+  .grid > * { min-width: 0; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; }
+  .hero > * { min-width: 0; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; }
+    .topo .wrap { padding-bottom: 6px; }
+    nav { order: 3; width: 100%; overflow-x: auto; margin: 0 -10px; padding-bottom: 4px; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    .card { padding: 14px; }
+    .wrap { padding: 0 14px; }
+    section { scroll-margin-top: 110px; }
+  }
+  .hero-num { font-size: clamp(36px, 10vw, 56px); font-weight: 700; line-height: 1; margin: 8px 0; }
+  .hero p { color: var(--ink-2); margin: 0; }
+  .tile .lbl { color: var(--ink-2); font-size: 13px; }
+  .tile .val { font-size: 28px; font-weight: 650; margin: 2px 0; }
+  .tile .nota { font-size: 12px; color: var(--ink-2); }
+
+  .chart { width: 100%; position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font-family: var(--font); fill: var(--ink-2); font-size: 12px; }
+  .chart .lbl-forte { fill: var(--ink); }
+  .chart .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  details.tabela { margin-top: 10px; font-size: 13px; overflow-x: auto; }
+  details.tabela summary { cursor: pointer; color: var(--ink-2); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { max-height: 460px; overflow: auto; border: 1px solid var(--grid); border-radius: 8px; }
+  .scroll th { position: sticky; top: 0; background: var(--surface); }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .nivel { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .nivel.ALTO { background: var(--critical); color: #fff; }
+  .nivel.MÉDIO { background: var(--warning); color: #0b0b0b; }
+  .nivel.BAIXO { background: var(--good); color: #fff; }
+
+  .tt { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+        box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px; font-size: 12px; z-index: 10; display: none; max-width: 260px; }
+  .tt b { display: block; margin-bottom: 2px; }
+
+  .seg { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--surface); }
+  .seg span { display: block; height: 100%; }
+  .risco-linha { display: grid; grid-template-columns: 100px 1fr 170px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--grid); font-size: 13px; }
+  .risco-linha:last-child { border-bottom: 0; }
+  @media (max-width: 520px) {
+    .risco-linha { grid-template-columns: 90px 1fr; }
+    .risco-linha > div:last-child { grid-column: 1 / -1; }
+  }
+
+  form.sim { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  form.sim label { font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+  select, input[type=number] { font: inherit; font-size: 14px; padding: 7px 8px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  button { font: inherit; font-weight: 600; background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; }
+  button:hover { filter: brightness(1.15); }
+  .resultado { margin-top: 16px; display: none; }
+  .meter { height: 12px; border-radius: 6px; background: var(--track); overflow: hidden; margin: 8px 0 4px; position: relative; }
+  .meter span { display: block; height: 100%; border-radius: 6px; }
+  .meter .media { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dashed var(--ink-2); }
+  .fatores li { margin: 3px 0; }
+  .fonte { font-size: 12px; color: var(--ink-2); }
+  .passos { counter-reset: p; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+  .passos li { display: flex; }
+  .passos a { display: block; width: 100%; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px 16px; color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+  .passos a:hover { border-color: var(--series); box-shadow: 0 2px 10px rgba(37,125,224,.15); }
+  .passos a::before { counter-increment: p; content: counter(p); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; margin-bottom: 6px; }
+  .passos .ir { display: block; margin-top: 8px; color: var(--brand); font-weight: 600; font-size: 13px; }
+  .teste li { margin: 6px 0; }
+  code { background: #f1f1f1; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  .aviso { background: #fff8e1; border-bottom: 1px solid #f2d27a; color: #4a3b00; font-size: 13px; }
+  .aviso .wrap { padding-top: 8px; padding-bottom: 8px; }
+  footer { margin-top: 40px; padding: 24px 0 40px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <div class="logo">VezCerta<small>A vez certa para quem não pode esperar</small></div>
+    <nav>
+      <a href="#problema">O problema</a>
+      <a href="#fila">Fila</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#como">Como funciona</a>
+    </nav>
+    <span class="api-status off" id="apiStatus">verificando API…</span>
+  </div>
+</header>
+<div class="aviso" role="note"><div class="wrap">⚠️ <b>Dados 100% fictícios</b>, gerados por script para demonstração: nenhum nome, CPF ou informação de saúde real. O VezCerta é uma ferramenta de apoio à gestão da regulação: não faz diagnóstico e não substitui a avaliação de um profissional de saúde.</div></div>
+
+<main class="wrap">
+  <section>
+    <div class="hero">
+      <div>
+        <h1>Uma em cada cinco consultas com especialista é perdida por falta do paciente</h1>
+        <div class="hero-num" id="heroNum">–</div>
+        <p id="heroTxt"></p>
+      </div>
+      <div class="grid g2" id="tiles"></div>
+    </div>
+  </section>
+
+  <section id="problema">
+    <h2>O problema: absenteísmo na atenção especializada</h2>
+    <p class="sub">A atenção especializada é o principal gargalo do SUS. Cada falta é uma vaga que poderia ter atendido outra pessoa da fila.
+      Os dados mostram onde as faltas se concentram.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Taxa de falta por especialidade</h3>
+        <p class="fonte">Todas as especialidades da base · linha tracejada = média geral</p>
+        <div class="chart" id="chEsp"></div>
+        <details class="tabela"><summary>Ver tabela</summary><div id="tbEsp"></div></details>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Taxa de falta por faixa etária</h3>
+          <p class="fonte">Jovens adultos faltam mais</p>
+          <div class="chart" id="chIdade"></div>
+          <details class="tabela"><summary>Ver tabela</summary><div id="tbIdade"></div></details>
+        </div>
+        <div class="card">
+          <h3>Primeira vez × retorno</h3>
+          <p class="fonte">Quem ainda não conhece o serviço falta mais</p>
+          <div class="chart" id="chVaga"></div>
+          <details class="tabela"><summary>Ver tabela</summary><div id="tbVaga"></div></details>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>Solicitações por mês</h3>
+        <p class="fonte">A demanda cresce ano a ano</p>
+        <div class="chart" id="chSol"></div>
+        <details class="tabela"><summary>Ver tabela</summary><div id="tbSol"></div></details>
+      </div>
+      <div class="card">
+        <h3>Taxa de falta por mês</h3>
+        <p class="fonte">% dos agendamentos com desfecho que terminaram em falta</p>
+        <div class="chart" id="chTaxa"></div>
+        <details class="tabela"><summary>Ver tabela</summary><div id="tbTaxa"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="fila">
+    <h2>Fila de prioridade: quem não pode esperar</h2>
+    <p class="sub" id="filaSub"></p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Fila por classificação de risco</h3>
+        <p class="fonte">Barra: fora do prazo (cor do risco) × dentro do prazo (cinza)</p>
+        <div id="riscoResumo"></div>
+      </div>
+      <div class="card">
+        <h3>Como a fila é ordenada</h3>
+        <p style="margin:6px 0 10px">Cada risco tem um prazo máximo de espera. O VezCerta coloca no topo quem está há mais tempo <b>em relação ao seu prazo</b>:</p>
+        <p style="font-size:20px;font-weight:650;margin:0 0 10px">índice = dias de espera ÷ prazo do risco</p>
+        <div id="prazos"></div>
+        <p class="fonte" style="margin-top:10px">Prazos de referência do projeto: vermelho 30, amarelo 90, verde 180 dias. Para o azul (eletivo) adotamos 365 dias como hipótese.
+          Cada item também mostra a chance de falta prevista, para que a unidade já envie a confirmação por WhatsApp ou SMS.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Primeiros 100 da fila</h3>
+      <p class="fonte">Sem identificação de pacientes · situação na data de referência</p>
+      <div class="scroll" id="tbFila"></div>
+    </div>
+  </section>
+
+  <section id="simulador">
+    <h2>Simulador: qual a chance deste agendamento terminar em falta?</h2>
+    <p class="sub">Preencha os dados do agendamento. O cálculo é feito aqui mesmo no painel (HostGator) e confirmado pela API do VezCerta quando ela está disponível.</p>
+    <div class="card">
+      <form class="sim" id="formSim">
+        <label>Especialidade<select name="especialidade" id="fEsp"></select></label>
+        <label>Tipo de procedimento<select name="procedimento_tipo" id="fTipo"></select></label>
+        <label>Classificação de risco<select name="risco" id="fRisco"></select></label>
+        <label>Faixa etária<select name="faixa_etaria" id="fIdade"></select></label>
+        <label>Sexo<select name="sexo" id="fSexo"></select></label>
+        <label>Tipo de vaga<select name="tipo_vaga" id="fVaga"></select></label>
+        <label>Agendamentos anteriores<input type="number" name="agendamentos_anteriores" min="0" value="4"></label>
+        <label>Faltas anteriores<input type="number" name="faltas_anteriores" min="0" value="2"></label>
+        <label style="justify-content:flex-end"><button type="submit">Calcular chance de falta</button></label>
+      </form>
+      <div class="resultado" id="resSim">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <div class="hero-num" style="font-size:44px" id="resProb"></div>
+          <span class="nivel" id="resNivel"></span>
+          <span class="fonte" id="resFonte"></span>
+        </div>
+        <div class="meter"><span id="resBar"></span><i class="media" id="resMedia"></i></div>
+        <div class="fonte" id="resMediaTxt"></div>
+        <p style="margin:12px 0 4px"><b>Ação recomendada:</b> <span id="resAcao"></span></p>
+        <b>Principais fatores</b>
+        <ul class="fatores" id="resFatores"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <h2>Como funciona</h2>
+    <p class="sub">O VezCerta transforma os registros da regulação em ação: descobre onde as vagas se perdem, prevê quem pode faltar e indica a quem oferecer cada vaga liberada. Clique em cada etapa para vê-la no painel.</p>
+    <ol class="passos">
+      <li><a href="#problema"><b>Dados da regulação</b><br>Base <b>fictícia</b> de 423 mil agendamentos no formato do SISREG, gerada por script. Nenhum dado real.<span class="ir">Ver os dados →</span></a></li>
+      <li><a href="#problema"><b>Indicadores</b><br>Onde as faltas se concentram: especialidade, idade, tipo de vaga e evolução mês a mês.<span class="ir">Ver indicadores →</span></a></li>
+      <li><a href="#simulador"><b>Previsão de faltas</b><br>Para cada agendamento, a API calcula a chance de falta e explica os fatores que mais pesam.<span class="ir">Testar no simulador →</span></a></li>
+      <li><a href="#fila"><b>Ação</b><br>Alto risco de falta recebe confirmação por WhatsApp ou SMS. Sem resposta, a vaga vai para o próximo da fila de prioridade.<span class="ir">Ver a fila →</span></a></li>
+    </ol>
+    <div class="card" style="margin-top:16px">
+      <h3>Para avaliar: teste você mesmo</h3>
+      <ol class="teste">
+        <li><b>Simulador:</b> no <a href="#simulador">simulador</a>, troque a especialidade para <i>Oftalmologia</i>, o tipo de vaga para <i>Retorno</i> e as faltas anteriores para 0, e veja a chance de falta cair.</li>
+        <li><b>API ao vivo:</b> abra a <a id="lnkDocs2" href="#" target="_blank" rel="noopener">documentação interativa da API</a>, escolha <code>POST /prever-falta</code>, clique em <i>Try it out</i> e depois em <i>Execute</i>.</li>
+        <li><b>Fila protegida:</b> na mesma documentação, use <code>POST /token</code> com usuário <code>avaliador</code> e senha <code>vezcerta2026</code>, clique em <i>Authorize</i>, cole o token e consulte <code>GET /fila</code>.</li>
+        <li><b>Código e metodologia:</b> o <a id="lnkRepo2" href="#" target="_blank" rel="noopener">repositório no GitHub</a> tem o README com o problema, os resultados, as limitações e como executar o projeto.</li>
+      </ol>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>Desempenho do modelo (teste no último ano da base)</h3>
+        <div class="grid g2" id="metricas" style="margin-top:10px"></div>
+        <p class="fonte" style="margin-top:10px">O modelo não "adivinha" quem vai faltar: ele indica onde concentrar o esforço. Enviar confirmação aos 20% de maior risco
+          alcança bem mais faltas do que escolher os mesmos 20% ao acaso.</p>
+      </div>
+      <div class="card">
+        <h3>O que mais pesa na previsão</h3>
+        <p class="fonte">Amplitude do efeito de cada variável no modelo</p>
+        <div class="chart" id="chImp"></div>
+        <details class="tabela"><summary>Ver tabela</summary><div id="tbImp"></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>VezCerta</b> · apoio à regulação ambulatorial do SUS.
+      <a id="lnkDocs" href="#">Documentação da API</a> · <a id="lnkRepo" href="#">Código no GitHub</a></p>
+    <p id="rodapeDados"></p>
+    <p>Privacidade (LGPD): todos os dados deste painel são fictícios. O VezCerta não faz diagnóstico e não substitui a avaliação de um profissional de saúde.</p>
+  </div>
+</footer>
+<div class="tt" id="tt"></div>
+
+<script src="config.js"></script>
+<script src="dados.js"></script>
+<script>
+(function () {
+  const D = window.VEZCERTA;
+  const API = (window.VEZCERTA_API_URL || "").replace(/\/$/, "");
+  const css = getComputedStyle(document.documentElement);
+  const cor = (v) => css.getPropertyValue(v).trim();
+  const CORES_RISCO = { VERMELHO: cor("--vermelho"), AMARELO: cor("--amarelo"), VERDE: cor("--verde"), AZUL: cor("--azul") };
+  const nf = (n, d = 0) => Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (n, d = 1) => nf(n, d) + "%";
+  const compacto = (n) => n >= 1e6 ? nf(n / 1e6, 1) + " mi" : n >= 1e3 ? nf(n / 1e3, 0) + " mil" : nf(n);
+  const titulo = (s) => (s || "").toLowerCase().replace(/(^|\s|-)\S/g, (m) => m.toUpperCase());
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs = {}) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+  // ---------- tooltip
+  const tt = $("tt");
+  function mostrarTT(ev, html) { tt.innerHTML = html; tt.style.display = "block"; posTT(ev); }
+  function posTT(ev) {
+    const x = ev.clientX + 14, y = ev.clientY + 14, w = tt.offsetWidth, h = tt.offsetHeight;
+    tt.style.left = Math.min(x, innerWidth - w - 8) + "px";
+    tt.style.top = Math.min(y, innerHeight - h - 8) + "px";
+  }
+  function esconderTT() { tt.style.display = "none"; }
+
+  // ---------- tabela
+  function tabela(alvo, cols, linhas) {
+    const t = el("table");
+    const th = cols.map((c) => `<th class="${c.num ? "num" : ""}">${c.t}</th>`).join("");
+    t.innerHTML = `<thead><tr>${th}</tr></thead><tbody>${linhas.map((l) =>
+      `<tr>${cols.map((c) => `<td class="${c.num ? "num" : ""}">${c.f ? c.f(l) : l[c.k]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    $(alvo).replaceChildren(t);
+  }
+
+  // ---------- barras horizontais
+  function barrasH(alvo, dados, o) {
+    const box = $(alvo), W = Math.max(box.clientWidth, 260);
+    const rotW = Math.min(o.rotW || 150, Math.round(W * 0.42)), dir = 52, linha = 26, barra = 14, topo = o.ref != null ? 22 : 4;
+    const maxChars = Math.floor((rotW - 10) / 6.6);
+    const cortar = (t) => t.length > maxChars ? t.slice(0, maxChars - 1) + "…" : t;
+    const H = topo + dados.length * linha + 22;
+    const max = o.max || Math.max(...dados.map((d) => d.v)) * 1.05;
+    const x = (v) => rotW + (v / max) * (W - rotW - dir);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "" });
+    // grade
+    const ticks = o.ticks || [0, max / 2, max];
+    ticks.forEach((t) => {
+      svg.append(s("line", { x1: x(t), x2: x(t), y1: topo, y2: H - 20, stroke: cor("--grid") }));
+      const tx = s("text", { x: x(t), y: H - 6, "text-anchor": "middle" }); tx.textContent = o.fmtEixo(t); svg.append(tx);
+    });
+    const camadaRef = s("g"), camadaTexto = s("g");
+    dados.forEach((d, i) => {
+      const y = topo + i * linha + (linha - barra) / 2;
+      const lb = s("text", { x: rotW - 8, y: y + barra / 2 + 4, "text-anchor": "end" }); lb.textContent = cortar(d.rot); svg.append(lb);
+      const w = Math.max(x(d.v) - rotW, 1), r = Math.min(4, w);
+      svg.append(s("path", { d: `M${rotW},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${barra - 2 * r} a${r},${r} 0 0 1 -${r},${r} h-${w - r} z`, fill: d.cor || cor("--series") }));
+      const vl = s("text", { x: x(d.v) + 6, y: y + barra / 2 + 4, class: "lbl-forte halo" }); vl.textContent = o.fmt(d.v); camadaTexto.append(vl);
+    });
+    if (o.ref != null) {
+      const rx = x(o.ref);
+      camadaRef.append(s("line", { x1: rx, x2: rx, y1: topo - 6, y2: H - 20, stroke: cor("--ink-2"), "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+      const rl = s("text", { x: rx, y: topo - 10, "text-anchor": "middle", class: "lbl-forte" }); rl.textContent = o.refRot; camadaRef.append(rl);
+    }
+    svg.append(camadaRef, camadaTexto);
+    dados.forEach((d, i) => {
+      const hit = s("rect", { x: 0, y: topo + i * linha, width: W, height: linha, fill: "transparent" });
+      hit.addEventListener("mousemove", (ev) => mostrarTT(ev, o.tt(d)));
+      hit.addEventListener("mouseleave", esconderTT);
+      svg.append(hit);
+    });
+    box.replaceChildren(svg);
+  }
+
+  // ---------- colunas
+  function colunas(alvo, dados, o) {
+    const box = $(alvo), W = Math.max(box.clientWidth, 260), H = o.H || 180;
+    const esq = 40, base = H - 24, topo = 18, max = o.max || Math.max(...dados.map((d) => d.v)) * 1.15;
+    const banda = (W - esq) / dados.length, larg = Math.min(24, banda * 0.6);
+    const y = (v) => base - (v / max) * (base - topo);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "" });
+    o.ticks.forEach((t) => {
+      svg.append(s("line", { x1: esq, x2: W, y1: y(t), y2: y(t), stroke: t === 0 ? cor("--axis") : cor("--grid") }));
+      const tx = s("text", { x: esq - 6, y: y(t) + 4, "text-anchor": "end" }); tx.textContent = o.fmtEixo(t); svg.append(tx);
+    });
+    dados.forEach((d, i) => {
+      const cx = esq + banda * i + banda / 2, top = y(d.v), h = base - top, r = Math.min(4, h);
+      svg.append(s("path", { d: `M${cx - larg / 2},${base} v-${h - r} a${r},${r} 0 0 1 ${r},-${r} h${larg - 2 * r} a${r},${r} 0 0 1 ${r},${r} v${h - r} z`, fill: cor("--series") }));
+      const vl = s("text", { x: cx, y: top - 6, "text-anchor": "middle", class: "lbl-forte" }); vl.textContent = o.fmt(d.v); svg.append(vl);
+      const lb = s("text", { x: cx, y: H - 6, "text-anchor": "middle" }); lb.textContent = d.rot; svg.append(lb);
+      const hit = s("rect", { x: cx - banda / 2, y: topo - 10, width: banda, height: base - topo + 10, fill: "transparent" });
+      hit.addEventListener("mousemove", (ev) => mostrarTT(ev, o.tt(d)));
+      hit.addEventListener("mouseleave", esconderTT);
+      svg.append(hit);
+    });
+    box.replaceChildren(svg);
+  }
+
+  // ---------- linha com crosshair
+  function linha(alvo, dados, o) {
+    const box = $(alvo), W = Math.max(box.clientWidth, 260), H = 200;
+    const esq = 48, dir = 12, base = H - 24, topo = 12;
+    const min = o.min ?? 0, max = o.max || Math.max(...dados.map((d) => d.v)) * 1.1;
+    const x = (i) => esq + (i / (dados.length - 1)) * (W - esq - dir);
+    const y = (v) => base - ((v - min) / (max - min)) * (base - topo);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "" });
+    o.ticks.forEach((t) => {
+      svg.append(s("line", { x1: esq, x2: W - dir, y1: y(t), y2: y(t), stroke: t === min ? cor("--axis") : cor("--grid") }));
+      const tx = s("text", { x: esq - 6, y: y(t) + 4, "text-anchor": "end" }); tx.textContent = o.fmtEixo(t); svg.append(tx);
+    });
+    dados.forEach((d, i) => {
+      if (d.rot.endsWith("-01")) {
+        const tx = s("text", { x: x(i), y: H - 6, "text-anchor": "middle" }); tx.textContent = d.rot.slice(0, 4); svg.append(tx);
+      }
+    });
+    if (o.ref != null) {
+      svg.append(s("line", { x1: esq, x2: W - dir, y1: y(o.ref), y2: y(o.ref), stroke: cor("--ink-2"), "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+      const rl = s("text", { x: esq + 6, y: y(o.ref) - 6, "text-anchor": "start", class: "lbl-forte" }); rl.textContent = o.refRot; svg.append(rl);
+    }
+    const pts = dados.map((d, i) => `${x(i)},${y(d.v)}`).join(" ");
+    svg.append(s("polygon", { points: `${x(0)},${base} ${pts} ${x(dados.length - 1)},${base}`, fill: cor("--series-wash") }));
+    svg.append(s("polyline", { points: pts, fill: "none", stroke: cor("--series"), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    const ult = dados[dados.length - 1];
+    svg.append(s("circle", { cx: x(dados.length - 1), cy: y(ult.v), r: 4, fill: cor("--series"), stroke: cor("--surface"), "stroke-width": 2 }));
+    const cross = s("line", { y1: topo, y2: base, stroke: cor("--axis"), visibility: "hidden" });
+    const dot = s("circle", { r: 4, fill: cor("--series"), stroke: cor("--surface"), "stroke-width": 2, visibility: "hidden" });
+    svg.append(cross, dot);
+    const hit = s("rect", { x: esq, y: topo, width: W - esq - dir, height: base - topo, fill: "transparent" });
+    hit.addEventListener("mousemove", (ev) => {
+      const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+      const i = Math.max(0, Math.min(dados.length - 1, Math.round(((px - esq) / (W - esq - dir)) * (dados.length - 1))));
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(dados[i].v)); dot.setAttribute("visibility", "visible");
+      mostrarTT(ev, o.tt(dados[i]));
+    });
+    hit.addEventListener("mouseleave", () => { esconderTT(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+    svg.append(hit);
+    box.replaceChildren(svg);
+  }
+
+  const chipRisco = (r) => `<span class="chip"><i style="background:${CORES_RISCO[r] || "#999"}"></i>${titulo(r)}</span>`;
+  const ICONE = { "ALTO": "▲", "MÉDIO": "◆", "BAIXO": "●" };
+  const chipNivel = (n) => `<span class="nivel ${n}">${ICONE[n]} ${titulo(n)}</span>`;
+  const nivelDe = (p) => p >= D.modelo.limiares.alto ? "ALTO" : p >= D.modelo.limiares.medio ? "MÉDIO" : "BAIXO";
+
+  // ---------- cabeçalho e indicadores
+  const I = D.indicadores;
+  $("heroNum").textContent = nf(I.faltas) + " faltas";
+  $("heroTxt").innerHTML = `em ${nf(I.agendamentos_com_desfecho)} agendamentos com desfecho (${pct(I.taxa_falta_pct)}), entre
+    ${new Date(I.periodo_inicio + "T12:00").getFullYear()} e ${new Date(I.periodo_fim + "T12:00").getFullYear()}, numa central de regulação <b>fictícia</b>, simulada para demonstração.`;
+  const tiles = [
+    { l: "Atendimentos a mais por ano", v: "≈ " + nf(I.atendimentos_recuperaveis_ano_25pct), n: "se 1 em cada 4 faltas for evitada, sem novos médicos" },
+    { l: "Fila fora do prazo", v: nf(I.fila_fora_do_prazo), n: `de ${nf(I.fila_total)} solicitações aguardando (${pct(100 * I.fila_fora_do_prazo / I.fila_total, 0)})` },
+    { l: "Classificados como azul", v: pct(I.pct_risco_azul), n: "a triagem quase não diferencia quem é mais grave" },
+    { l: "Agendamentos sem confirmação", v: compacto(I.agendamentos_sem_confirmacao), n: "sem registro se o paciente compareceu" },
+  ];
+  $("tiles").innerHTML = tiles.map((t) => `<div class="card tile"><div class="lbl">${t.l}</div><div class="val">${t.v}</div><div class="nota">${t.n}</div></div>`).join("");
+  $("rodapeDados").textContent = `Dados 100% fictícios, gerados por script: agendamentos simulados de ${I.periodo_inicio.split("-").reverse().join("/")} a ${I.periodo_fim.split("-").reverse().join("/")} ` +
+    `(${nf(I.total_solicitacoes)} solicitações, ${nf(I.total_pacientes)} pacientes), referência ${I.data_extracao.split("-").reverse().join("/")}. ` +
+    `Nenhum registro corresponde a uma pessoa real.`;
+
+  // ---------- gráficos
+  const F = D.faltas;
+  const ttFaltas = (d) => `<b>${titulo(d.o.categoria)}</b>Taxa de falta: ${pct(d.o.taxa_falta_pct)}<br>Faltas: ${nf(d.o.faltas)}<br>Agendamentos: ${nf(d.o.agendamentos)}`;
+  const colsFaltas = [{ t: "Categoria", f: (l) => titulo(l.categoria) }, { t: "Agendamentos", num: 1, f: (l) => nf(l.agendamentos) },
+    { t: "Faltas", num: 1, f: (l) => nf(l.faltas) }, { t: "Taxa de falta", num: 1, f: (l) => pct(l.taxa_falta_pct) }];
+
+  function desenhar() {
+    const esp = [...F.por_especialidade].sort((a, b) => b.taxa_falta_pct - a.taxa_falta_pct);
+    barrasH("chEsp", esp.map((o) => ({ rot: titulo(o.categoria), v: o.taxa_falta_pct, o })), {
+      fmt: (v) => pct(v), fmtEixo: (v) => nf(v) + "%", ticks: [0, 10, 20, 30, 40], max: 40, ref: I.taxa_falta_pct,
+      refRot: "média " + pct(I.taxa_falta_pct), tt: ttFaltas, rotW: 170, aria: "Taxa de falta por especialidade" });
+    colunas("chIdade", F.por_faixa_etaria.map((o) => ({ rot: o.categoria, v: o.taxa_falta_pct, o })), {
+      fmt: (v) => pct(v, 0), fmtEixo: (v) => nf(v) + "%", ticks: [0, 10, 20, 30], max: 32, tt: ttFaltas, aria: "Taxa de falta por faixa etária" });
+    barrasH("chVaga", F.por_tipo_vaga.map((o) => ({ rot: titulo(o.categoria), v: o.taxa_falta_pct, o })), {
+      fmt: (v) => pct(v), fmtEixo: (v) => nf(v) + "%", ticks: [0, 10, 20, 30], max: 30, tt: ttFaltas, rotW: 110, aria: "Taxa de falta por tipo de vaga" });
+    const ev = D.evolucao;
+    const maxSol = Math.ceil(Math.max(...ev.map((e) => e.solicitacoes)) / 50000) * 50000;
+    linha("chSol", ev.map((e) => ({ rot: e.mes, v: e.solicitacoes, o: e })), {
+      max: maxSol, ticks: [0, maxSol / 2, maxSol], fmtEixo: (v) => v >= 1000 ? nf(v / 1000) + " mil" : nf(v),
+      tt: (d) => `<b>${d.rot.split("-").reverse().join("/")}</b>${nf(d.v)} solicitações`, aria: "Solicitações por mês" });
+    linha("chTaxa", ev.map((e) => ({ rot: e.mes, v: e.taxa_falta_pct, o: e })), {
+      max: 30, ticks: [0, 10, 20, 30], fmtEixo: (v) => nf(v) + "%", ref: I.taxa_falta_pct, refRot: "média " + pct(I.taxa_falta_pct),
+      tt: (d) => `<b>${d.rot.split("-").reverse().join("/")}</b>Taxa de falta: ${pct(d.v)}<br>Faltas: ${nf(d.o.faltas)}`, aria: "Taxa de falta por mês" });
+    const imp = D.modelo.importancia;
+    barrasH("chImp", imp.map((o) => ({ rot: o.variavel, v: o.efeito, o })), {
+      fmt: (v) => nf(v, 2), fmtEixo: (v) => nf(v, 1), ticks: [0, 0.5, 1, 1.5], max: Math.max(1.6, imp[0].efeito * 1.05), rotW: 230,
+      tt: (d) => `<b>${d.o.variavel}</b>Amplitude do efeito: ${nf(d.v, 2)}`, aria: "Importância das variáveis" });
+  }
+  tabela("tbEsp", colsFaltas, F.por_especialidade);
+  tabela("tbIdade", colsFaltas, F.por_faixa_etaria);
+  tabela("tbVaga", colsFaltas, F.por_tipo_vaga);
+  tabela("tbSol", [{ t: "Mês", k: "mes" }, { t: "Solicitações", num: 1, f: (l) => nf(l.solicitacoes) }], D.evolucao);
+  tabela("tbTaxa", [{ t: "Mês", k: "mes" }, { t: "Faltas", num: 1, f: (l) => nf(l.faltas) }, { t: "Taxa", num: 1, f: (l) => pct(l.taxa_falta_pct) }], D.evolucao);
+  tabela("tbImp", [{ t: "Variável", k: "variavel" }, { t: "Efeito", num: 1, f: (l) => nf(l.efeito, 2) }], D.modelo.importancia);
+  desenhar();
+  let tmr; addEventListener("resize", () => { clearTimeout(tmr); tmr = setTimeout(desenhar, 150); });
+
+  // ---------- fila
+  const FL = D.fila;
+  $("filaSub").innerHTML = `Na data de referência (${FL.data_referencia.split("-").reverse().join("/")}), <b>${nf(FL.total_na_fila)}</b> solicitações aguardavam
+    regulação ou vaga, e <b>${nf(FL.fora_do_prazo)}</b> já tinham passado do prazo máximo do seu risco.`;
+  $("riscoResumo").innerHTML = FL.resumo_por_risco.map((r) => {
+    const fora = r.fora_do_prazo, dentro = r.na_fila - fora;
+    return `<div class="risco-linha" title="${titulo(r.risco)}: ${nf(fora)} fora do prazo de ${nf(r.na_fila)}">
+      <div>${chipRisco(r.risco)}</div>
+      <div class="seg" role="img" aria-label="${titulo(r.risco)}: ${nf(fora)} de ${nf(r.na_fila)} fora do prazo">
+        ${fora ? `<span style="flex:${fora};background:${CORES_RISCO[r.risco]}"></span>` : ""}${dentro ? `<span style="flex:${dentro};background:${cor("--grid")}"></span>` : ""}</div>
+      <div><b>${nf(fora)}</b> de ${nf(r.na_fila)} fora do prazo<br><span class="fonte">mediana ${nf(r.mediana_dias_espera)} dias de espera</span></div></div>`;
+  }).join("");
+  $("prazos").innerHTML = Object.entries(I.limites_dias_por_risco).map(([r, d]) => `${chipRisco(r)} <span style="margin-right:14px">${d} dias</span>`).join(" ");
+  tabela("tbFila", [
+    { t: "#", num: 1, k: "posicao" }, { t: "Risco", f: (l) => chipRisco(l.risco) },
+    { t: "Especialidade / procedimento", f: (l) => `${titulo(l.especialidade)}<br><span class="fonte">${titulo(l.procedimento)}</span>` },
+    { t: "Paciente", f: (l) => `${l.faixa_etaria} anos · ${titulo(l.sexo)}` },
+    { t: "Situação", k: "situacao" },
+    { t: "Dias de espera", num: 1, f: (l) => nf(l.dias_espera) }, { t: "Prazo", num: 1, f: (l) => nf(l.limite_dias) },
+    { t: "Além do prazo", num: 1, f: (l) => l.dias_alem_do_prazo > 0 ? `<b>${nf(l.dias_alem_do_prazo)}</b>` : "–" },
+    { t: "Chance de falta", f: (l) => `${chipNivel(nivelDe(l.prob_falta))} <span class="fonte">${pct(100 * l.prob_falta, 0)}</span>` },
+  ], FL.itens);
+
+  // ---------- métricas do modelo
+  const M = D.modelo.metricas;
+  $("metricas").innerHTML = [
+    { l: "Faltas alcançadas nos 20% de maior risco", v: pct(M.top20_captura_faltas_pct, 0), n: "contra 20% escolhendo ao acaso" },
+    { l: "Taxa de falta nesse grupo", v: pct(M.top20_taxa_falta_pct, 0), n: `média geral ${pct(M.taxa_falta_geral_pct, 0)}` },
+    { l: `AUC (teste ${D.modelo.ano_teste})`, v: nf(M.auc, 2), n: `modelo de árvores de referência: ${nf(M.auc_modelo_arvores_referencia, 2)}` },
+    { l: "Treino", v: D.modelo.periodo_treino, n: `teste em ${D.modelo.ano_teste}, dados nunca vistos pelo modelo` },
+  ].map((t) => `<div class="tile"><div class="lbl">${t.l}</div><div class="val">${t.v}</div><div class="nota">${t.n}</div></div>`).join("");
+
+  // ---------- simulador
+  const OP = D.opcoes;
+  const preencher = (id, valores, padrao, rotulo = titulo) => { $(id).innerHTML = valores.map((v) => `<option value="${v}" ${v === padrao ? "selected" : ""}>${rotulo(v)}</option>`).join(""); };
+  preencher("fEsp", OP.especialidade, "ULTRASSONOGRAFIA");
+  preencher("fTipo", OP.procedimento_tipo, "EXAME");
+  preencher("fRisco", ["VERMELHO", "AMARELO", "VERDE", "AZUL"].filter((r) => OP.risco.includes(r)), "AMARELO");
+  preencher("fIdade", OP.faixa_etaria, "15-29", (v) => v + " anos");
+  preencher("fSexo", OP.sexo, "FEMININO");
+  preencher("fVaga", OP.tipo_vaga, "PRIMEIRA VEZ");
+
+  function preverLocal(a) {
+    const m = D.modelo, sv = m.suavizacao_taxa, ag = a.agendamentos_anteriores, fa = a.faltas_anteriores;
+    const num = { hist_agendamentos_log: Math.log(Math.min(ag, m.limite_hist_agendamentos) + 1),
+      hist_taxa_falta: (fa + sv.taxa_base * sv.peso) / (ag + sv.peso), hist_primeira_vez: ag === 0 ? 1 : 0 };
+    let z = m.intercepto; const contrib = [];
+    for (const c in m.categoricas) { const p = m.categoricas[c], vals = Object.values(p), media = vals.reduce((x, y) => x + y, 0) / vals.length;
+      const w = p[a[c]] ?? media; z += w; contrib.push([m.rotulos[c], a[c], w - media]); }
+    for (const c in m.numericas) { const p = m.numericas[c], e = p.peso * (num[c] - p.media) / p.desvio; z += e; contrib.push([m.rotulos[c], +num[c].toFixed(3), e]); }
+    const prob = 1 / (1 + Math.exp(-z)), nivel = nivelDe(prob);
+    const acoes = { "ALTO": "Enviar pedido de confirmação por WhatsApp ou SMS 72h antes (responder SIM ou NÃO). Sem resposta em 24h, novo envio; se ainda sem confirmação, oferecer a vaga ao próximo paciente da fila de prioridade.",
+      "MÉDIO": "Enviar lembrete por WhatsApp ou SMS 48h e 24h antes, com opção de desmarcar.", "BAIXO": "Lembrete padrão por WhatsApp ou SMS 24h antes." };
+    contrib.sort((p, q) => Math.abs(q[2]) - Math.abs(p[2]));
+    return { probabilidade_falta: prob, nivel_risco_falta: nivel, acao_recomendada: acoes[nivel], taxa_falta_media: m.metricas.taxa_falta_geral_pct / 100,
+      principais_fatores: contrib.slice(0, 4).map(([f, v, e]) => ({ fator: f, valor: v, efeito: e > 0 ? "aumenta" : "reduz", intensidade: Math.abs(e) })) };
+  }
+
+  function mostrarResultado(r, origem) {
+    const p = r.probabilidade_falta, cores = { "ALTO": cor("--critical"), "MÉDIO": cor("--warning"), "BAIXO": cor("--good") };
+    $("resSim").style.display = "block";
+    $("resProb").textContent = pct(100 * p, 0);
+    $("resNivel").className = "nivel " + r.nivel_risco_falta;
+    $("resNivel").textContent = ICONE[r.nivel_risco_falta] + " Risco de falta " + r.nivel_risco_falta.toLowerCase();
+    $("resFonte").textContent = origem;
+    $("resBar").style.width = (100 * p) + "%"; $("resBar").style.background = cores[r.nivel_risco_falta];
+    $("resMedia").style.left = (100 * r.taxa_falta_media) + "%";
+    $("resMediaTxt").textContent = `Linha tracejada: taxa média de falta (${pct(100 * r.taxa_falta_media, 0)})`;
+    $("resAcao").textContent = r.acao_recomendada;
+    $("resFatores").innerHTML = r.principais_fatores.map((f) =>
+      `<li>${f.efeito === "aumenta" ? "▲ Aumenta" : "▼ Reduz"}: <b>${f.fator}</b> (${typeof f.valor === "string" ? titulo(f.valor) : f.fator.startsWith("Taxa") ? pct(100 * f.valor, 0) : nf(f.valor, 2)})</li>`).join("");
+  }
+
+  $("formSim").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(ev.target), a = Object.fromEntries(fd.entries());
+    a.agendamentos_anteriores = Math.max(0, parseInt(a.agendamentos_anteriores || "0", 10));
+    a.faltas_anteriores = Math.min(a.agendamentos_anteriores, Math.max(0, parseInt(a.faltas_anteriores || "0", 10)));
+    ev.target.faltas_anteriores.value = a.faltas_anteriores;
+    // 1) cálculo imediato no próprio painel (HostGator)
+    mostrarResultado(preverLocal(a), "calculado no painel (HostGator)");
+    // 2) confirmação pela API (Render), quando disponível
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+      const resp = await fetch(API + "/prever-falta", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(a), signal: ctl.signal });
+      clearTimeout(t);
+      if (!resp.ok) throw new Error(resp.status);
+      mostrarResultado(await resp.json(), "calculado no painel e confirmado pela API (Render)");
+      marcarAPI(true);
+    } catch (e) { /* API dormindo: o resultado do painel já está na tela */ }
+  });
+
+  // ---------- status da API (o Render gratuito "dorme" sem uso)
+  function marcarAPI(on) { const e = $("apiStatus"); e.className = "api-status " + (on ? "on" : "off"); e.textContent = on ? "API (Render) online" : "API (Render) acordando…"; }
+  $("lnkDocs").href = $("lnkDocs2").href = API + "/docs";
+  $("lnkRepo").href = $("lnkRepo2").href = window.VEZCERTA_REPO_URL || "#";
+  $("lnkDocs").target = $("lnkRepo").target = "_blank";
+
+  // ---------- menu: destaca a seção visível
+  const links = [...document.querySelectorAll("nav a")];
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id)); });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  ["problema", "fila", "simulador", "como"].forEach((id) => obs.observe($(id)));
+  (async function ping(n) {
+    try { const r = await fetch(API + "/healthz", { cache: "no-store" }); if (r.ok) return marcarAPI(true); } catch (e) {}
+    marcarAPI(false); if (n < 8) setTimeout(() => ping(n + 1), 10000);
+  })(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+ "periodo_inicio": "2023-01-01",
+ "periodo_fim": "2025-12-31",
+ "data_extracao": "2026-09-07",
+ "total_solicitacoes": 423522,
+ "total_pacientes": 140000,
+ "agendamentos_com_desfecho": 361656,
+ "faltas": 81817,
+ "taxa_falta_pct": 22.6,
+ "faltas_por_ano": 27291,
+ "atendimentos_recuperaveis_ano_25pct": 6823,
+ "pct_risco_azul": 80.1,
+ "pct_risco_vermelho": 3.0,
+ "agendamentos_sem_confirmacao": 33874,
+ "solicitacoes_por_ano": {
+  "2023": 73023,
+  "2024": 148308,
+  "2025": 202191
+ },
+ "limites_dias_por_risco": {
+  "VERMELHO": 30,
+  "AMARELO": 90,
+  "VERDE": 180,
+  "AZUL": 365
+ },
+ "modelo_auc": 0.66,
+ "fila_total": 8835,
+ "fila_fora_do_prazo": 6056
+}

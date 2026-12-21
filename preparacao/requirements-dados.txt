@@ -1,0 +1,5 @@
+# Dependências só para preparar os dados e treinar o modelo (roda no seu computador).
+# A API no Render NÃO precisa delas.
+polars>=1.0
+numpy>=1.26
+scikit-learn>=1.4

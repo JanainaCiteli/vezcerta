@@ -1,0 +1,17 @@
+# Dados brutos e gerados localmente: nunca versionar (arquivos grandes)
+db/
+*.parquet
+*.csv
+
+# Ambientes e caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Segredos
+.env
+config.env
+
+# Prints de tela (podem conter tokens de sessão)
+Screenshot_*.png

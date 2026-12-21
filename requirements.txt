@@ -1,0 +1,5 @@
+# Dependências da API (instaladas pelo Render). Leves de propósito: o modelo
+# é calculado em Python puro a partir de api/dados/modelo_faltas.json.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pyjwt==2.10.1
