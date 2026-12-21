@@ -24,24 +24,26 @@ O projeto **roda inteiro na HostGator**: o painel, os dados e o modelo de previs
 
 O ponto mais travado do SUS é a **atenção especializada**: o paciente passa pela atenção primária, mas espera meses por um especialista, um exame ou uma cirurgia eletiva.
 
-- Em 2024, a espera média por consulta especializada no país foi de **57 dias**. O CNJ considera excessiva uma espera **acima de 100 dias** para consultas e exames.
-- No Rio de Janeiro, o Sisreg acumulava em dezembro de 2026 **mais de 1 milhão de pedidos** aguardando, com espera média de **122 dias**.
-- Em São Paulo, uma auditoria do **TCE-SP** de dezembro de 2026 encontrou **1,65 milhão de pedidos** na fila estadual de consultas e **21,6% de faltas** nas 10 especialidades mais procuradas, chegando a **26,7% em dermatologia**. O tribunal também apontou falta de integração entre sistemas e baixa transparência das filas.
-- O tema está na agenda pública: o programa federal **Agora Tem Especialistas** e o **PL 410/2026**, que propõe prazos máximos de espera.
+- Em 2024, a espera média por consulta com especialista no SUS foi de **57 dias**, segundo dados do Ministério da Saúde obtidos via Lei de Acesso à Informação.
+- Na rede municipal do Rio de Janeiro, a fila do Sisreg chegou a cerca de **1 milhão de pedidos** de exames, e o tempo médio para conseguir consulta ou exame subiu de 75 dias, em 2023, para **122 dias**, segundo reportagens da BandNews.
+- Em São Paulo, uma auditoria do **TCE-SP** apontou que a fila estadual por consultas subiu de 1,28 milhão para **1,65 milhão de pedidos** entre janeiro de 2025 e junho de 2026. Nas 10 especialidades mais procuradas, **21,6% dos pacientes faltaram**, chegando a **26,7% em dermatologia**. Dos 51 municípios avaliados, **33 não tinham processo organizado para lidar com as faltas** e as vagas não aproveitadas.
+- O tema está na agenda pública: o programa federal **Agora Tem Especialistas** e o **PL 410/2026**, que propõe prazo máximo de 30 dias para consultas com especialistas e exames de média complexidade.
 
-Enquanto a fila cresce, **uma em cada cinco vagas é perdida porque o paciente não comparece**. Cada falta é uma consulta que outra pessoa da fila poderia ter usado.
+Ou seja: enquanto a fila cresce, **cerca de uma em cada cinco vagas é perdida porque o paciente não comparece**, como mostrou a auditoria paulista. Cada falta é uma consulta que outra pessoa da fila poderia ter usado.
 
 ## 2. A base fictícia e o que ela mostra
 
 Para respeitar a privacidade, o projeto usa uma **base fictícia** no mesmo formato de uma central de regulação (SISREG). Ela tem **423.522 agendamentos** de **140 mil pacientes inventados**, de 2023 a 2025.
 
-Os padrões da base foram definidos com ordens de grandeza **públicas**, como as taxas de falta divulgadas pelo TCE-SP. Por exemplo:
+As regras do gerador são **hipóteses escolhidas pela autora** para deixar a base plausível. A taxa geral de faltas (cerca de 22%) segue a ordem de grandeza da auditoria do TCE-SP. As regras são:
 - especialidades com mais faltas;
 - jovens faltando mais;
 - pacientes de primeira vez faltando mais que os de retorno;
 - pacientes com um "hábito" individual de faltar;
 - casos graves (vermelho) atendidos mais rápido que os eletivos (azul);
 - ginecologia e mamografia só para pacientes do sexo feminino.
+
+> **Importante:** como a base é simulada, os indicadores abaixo reproduzem as regras do gerador. Eles demonstram o funcionamento do painel e do método, e **não são descobertas sobre a realidade**.
 
 | Indicador (base fictícia) | Resultado |
 |---|---|
@@ -50,7 +52,7 @@ Os padrões da base foram definidos com ordens de grandeza **públicas**, como a
 | Especialidades com menos faltas | Oftalmologia **13,4%** · Fisioterapia **14,7%** |
 | Faltas na **primeira vez** × no **retorno** | **23,8%** × 15,2% |
 | Faixa etária que mais falta | **15–29 anos (29,7%)**. Acima de 60 anos, cerca de 19% |
-| Solicitações classificadas como **AZUL** (menor risco) | **80,1%**: a classificação pouco diferencia os casos mais graves |
+| Solicitações classificadas como **AZUL** (menor risco) | **80,1%** |
 | Fila na data de referência (05/01/2026) | **17.827** aguardando, **1.008 (6%) fora do prazo**. Os casos vermelhos esperam 13 dias na mediana; os pedidos azuis antigos são os que ficam esquecidos |
 
 ## 3. A solução
@@ -80,7 +82,7 @@ A ação recomendada depende do nível de risco:
 | **Baixo** | Lembrete padrão 24h antes. |
 
 ### 3.2 Fila de prioridade por risco e prazo
-Cada classificação de risco tem um prazo máximo de espera: **vermelho 30 dias, amarelo 90, verde 180**. Para o azul (eletivo), adotamos **365 dias**.
+O projeto adota um prazo máximo de espera para cada classificação de risco: **vermelho 30 dias, amarelo 90, verde 180 e azul 365**. São **valores de referência do projeto**, não prazos oficiais, e podem ser ajustados por cada central de regulação.
 
 A fila é ordenada por:
 
@@ -90,7 +92,7 @@ Assim, sobe para o topo quem está há mais tempo **em relação ao que poderia 
 
 ## 4. Desempenho do modelo
 
-O modelo foi treinado com agendamentos de **2023–2024** e testado em **2025**, com dados que ele nunca viu, simulando o uso real.
+O modelo foi treinado com agendamentos de **2023–2024** e testado em **2025**, com dados que ele nunca viu, simulando o uso real. Como a base é fictícia, essas métricas mostram que o método recupera os padrões do gerador. Numa central real, os números precisam ser medidos de novo.
 
 | Métrica | Resultado |
 |---|---|
@@ -203,18 +205,19 @@ Para ver o painel, abra `dashboard/index.html` no navegador.
 - **Limitações:**
   - os resultados do modelo valem para a base fictícia;
   - numa rede real, o modelo precisa ser retreinado com os dados da central de regulação, respeitando a LGPD;
-  - o prazo de 365 dias para o risco azul é uma hipótese do projeto.
+  - os prazos por classificação de risco (30, 90, 180 e 365 dias) são valores de referência do projeto;
+  - o VezCerta recomenda a ação (confirmação por WhatsApp ou SMS), mas não envia mensagens: o envio depende da integração com o sistema de cada central.
 - **Aviso:** o VezCerta não faz diagnóstico e não substitui a avaliação de um profissional de saúde. A classificação de risco clínico continua sendo responsabilidade da equipe de regulação.
 
 ## Referências
 
-- Espera média de 57 dias para consulta especializada em 2024: dados do Ministério da Saúde obtidos via Lei de Acesso à Informação, noticiados pela imprensa em 2026.
-- Auditoria do TCE-SP sobre a fila estadual de consultas (dezembro de 2026): 1,65 milhão de pedidos e 21,6% de faltas, noticiada pela imprensa.
-- [ND Mais: SUS amplia cirurgias, mas filas persistem](https://ndmais.com.br/saude/sus-amplia-cirurgias-em-42-no-brasil-mas-filas-de-espera-ainda-deixam-pacientes-sem-atendimento/)
-- [Pleno News: fila do SUS no Rio se aproxima de patamares da pandemia (2026)](https://pleno.news/brasil/cidades/fila-do-sus-no-rio-se-aproxima-de-patamares-da-pandemia.html)
+- [Valor Saúde: a crise das filas no SUS (mar/2025)](https://valoresaude.substack.com/p/a-crise-das-filas-no-sus-uma-espera): espera média de 57 dias em 2024, dados do Ministério da Saúde via LAI.
+- [BandNews: fila para exames na rede municipal do Rio tem 1 milhão de pedidos](https://www.band.com.br/nacional/rj/fila-para-exames-na-rede-municipal-de-saude-do-rio-tem-1-milhao-de-pedidos)
+- [BandNews: Sisreg após 1 milhão de pedidos na fila, Defensoria e MP cobram agilidade](https://www.band.com.br/nacional/rj/sisreg-apos-1-milhao-de-pedidos-na-fila-defensoria-e-mp-cobram-agilidade)
+- [SBT News: fila por consultas no SUS de SP sobe 28% e chega a 1,65 milhão (auditoria do TCE-SP)](https://sbtnews.sbt.com.br/noticia/saude/fila-por-consultas-no-sus-de-sp-sobe-28-e-chega-a-1-65-mi)
+- [Viva: fila do SUS em SP cresce 28,4% e 1 em cada 5 vagas é perdida, aponta TCE-SP](https://viva.com.br/cidadania-e-direitos/fila-do-sus-em-sp-cresce-284-e-1-em-cada-5-vagas-e-perdida-aponta-tce-sp.html)
 - [Jornal Opção: projeto propõe prazos máximos de espera no SUS (PL 410/2026)](https://www.jornalopcao.com.br/saude/projeto-propoe-prazos-maximos-de-espera-para-consultas-exames-e-cirurgias-no-sus-794402/)
-- [Do Plenário: SUS tem fila gigante e sem controle](https://doplenario.com.br/sus-tem-lista-de-espera-gigante-e-sem-controle/)
-- [Valor Saúde: a crise das filas no SUS](https://valoresaude.substack.com/p/a-crise-das-filas-no-sus-uma-espera)
+- [ND Mais: SUS amplia cirurgias, mas filas persistem (programa Agora Tem Especialistas)](https://ndmais.com.br/saude/sus-amplia-cirurgias-em-42-no-brasil-mas-filas-de-espera-ainda-deixam-pacientes-sem-atendimento/)
 
 ## Licença
 
