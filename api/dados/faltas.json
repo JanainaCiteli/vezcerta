@@ -2,202 +2,202 @@
  "por_especialidade": [
   {
    "categoria": "OFTALMOLOGIA",
-   "agendamentos": 54304,
-   "faltas": 7264,
+   "agendamentos": 53350,
+   "faltas": 7151,
    "taxa_falta_pct": 13.4
   },
   {
    "categoria": "FISIOTERAPIA",
-   "agendamentos": 47125,
-   "faltas": 6973,
+   "agendamentos": 46100,
+   "faltas": 6821,
    "taxa_falta_pct": 14.8
   },
   {
    "categoria": "ULTRASSONOGRAFIA",
-   "agendamentos": 31080,
-   "faltas": 10206,
+   "agendamentos": 35864,
+   "faltas": 11761,
    "taxa_falta_pct": 32.8
   },
   {
    "categoria": "PSICOLOGIA",
-   "agendamentos": 23313,
-   "faltas": 6717,
-   "taxa_falta_pct": 28.8
+   "agendamentos": 22923,
+   "faltas": 6625,
+   "taxa_falta_pct": 28.9
   },
   {
    "categoria": "ORTOPEDIA",
-   "agendamentos": 23168,
-   "faltas": 5599,
+   "agendamentos": 22740,
+   "faltas": 5511,
    "taxa_falta_pct": 24.2
   },
   {
    "categoria": "DERMATOLOGIA",
-   "agendamentos": 19561,
-   "faltas": 5847,
+   "agendamentos": 19205,
+   "faltas": 5749,
    "taxa_falta_pct": 29.9
   },
   {
    "categoria": "CARDIOLOGIA",
-   "agendamentos": 19317,
-   "faltas": 3948,
-   "taxa_falta_pct": 20.4
-  },
-  {
-   "categoria": "NUTRIÇÃO",
-   "agendamentos": 15734,
-   "faltas": 4879,
-   "taxa_falta_pct": 31.0
-  },
-  {
-   "categoria": "REABILITAÇÃO",
-   "agendamentos": 15535,
-   "faltas": 3238,
-   "taxa_falta_pct": 20.8
-  },
-  {
-   "categoria": "ODONTOLOGIA",
-   "agendamentos": 15501,
-   "faltas": 3943,
-   "taxa_falta_pct": 25.4
-  },
-  {
-   "categoria": "GINECOLOGIA",
-   "agendamentos": 15484,
-   "faltas": 4027,
-   "taxa_falta_pct": 26.0
-  },
-  {
-   "categoria": "ENDOCRINOLOGIA",
-   "agendamentos": 15403,
-   "faltas": 3537,
-   "taxa_falta_pct": 23.0
-  },
-  {
-   "categoria": "CIRURGIA",
-   "agendamentos": 11879,
-   "faltas": 2288,
-   "taxa_falta_pct": 19.3
-  },
-  {
-   "categoria": "MAMOGRAFIA",
-   "agendamentos": 11802,
-   "faltas": 3189,
-   "taxa_falta_pct": 27.0
-  },
-  {
-   "categoria": "NEUROLOGIA",
-   "agendamentos": 11676,
-   "faltas": 2663,
-   "taxa_falta_pct": 22.8
+   "agendamentos": 18931,
+   "faltas": 3888,
+   "taxa_falta_pct": 20.5
   },
   {
    "categoria": "UROLOGIA",
-   "agendamentos": 11584,
-   "faltas": 2635,
+   "agendamentos": 17680,
+   "faltas": 4014,
+   "taxa_falta_pct": 22.7
+  },
+  {
+   "categoria": "NUTRIÇÃO",
+   "agendamentos": 15376,
+   "faltas": 4775,
+   "taxa_falta_pct": 31.1
+  },
+  {
+   "categoria": "REABILITAÇÃO",
+   "agendamentos": 15282,
+   "faltas": 3187,
+   "taxa_falta_pct": 20.9
+  },
+  {
+   "categoria": "ODONTOLOGIA",
+   "agendamentos": 15238,
+   "faltas": 3880,
+   "taxa_falta_pct": 25.5
+  },
+  {
+   "categoria": "ENDOCRINOLOGIA",
+   "agendamentos": 15105,
+   "faltas": 3464,
+   "taxa_falta_pct": 22.9
+  },
+  {
+   "categoria": "CIRURGIA",
+   "agendamentos": 11694,
+   "faltas": 2253,
+   "taxa_falta_pct": 19.3
+  },
+  {
+   "categoria": "NEUROLOGIA",
+   "agendamentos": 11481,
+   "faltas": 2610,
    "taxa_falta_pct": 22.7
   },
   {
    "categoria": "PSIQUIATRIA",
-   "agendamentos": 11574,
-   "faltas": 2978,
+   "agendamentos": 11334,
+   "faltas": 2919,
+   "taxa_falta_pct": 25.8
+  },
+  {
+   "categoria": "GINECOLOGIA",
+   "agendamentos": 8884,
+   "faltas": 2282,
    "taxa_falta_pct": 25.7
   },
   {
    "categoria": "OTORRINOLARINGOLOGIA",
-   "agendamentos": 7616,
-   "faltas": 1886,
-   "taxa_falta_pct": 24.8
+   "agendamentos": 7489,
+   "faltas": 1866,
+   "taxa_falta_pct": 24.9
+  },
+  {
+   "categoria": "MAMOGRAFIA",
+   "agendamentos": 6174,
+   "faltas": 1629,
+   "taxa_falta_pct": 26.4
   }
  ],
  "por_faixa_etaria": [
   {
    "categoria": "0-14",
-   "agendamentos": 32459,
-   "faltas": 8063,
-   "taxa_falta_pct": 24.8
+   "agendamentos": 31870,
+   "faltas": 7935,
+   "taxa_falta_pct": 24.9
   },
   {
    "categoria": "15-29",
-   "agendamentos": 28891,
-   "faltas": 8520,
-   "taxa_falta_pct": 29.5
+   "agendamentos": 28365,
+   "faltas": 8421,
+   "taxa_falta_pct": 29.7
   },
   {
    "categoria": "30-44",
-   "agendamentos": 46729,
-   "faltas": 12665,
+   "agendamentos": 45918,
+   "faltas": 12456,
    "taxa_falta_pct": 27.1
   },
   {
    "categoria": "45-59",
-   "agendamentos": 87375,
-   "faltas": 20511,
+   "agendamentos": 85711,
+   "faltas": 20161,
    "taxa_falta_pct": 23.5
   },
   {
    "categoria": "60-74",
-   "agendamentos": 115786,
-   "faltas": 22243,
+   "agendamentos": 113532,
+   "faltas": 21766,
    "taxa_falta_pct": 19.2
   },
   {
    "categoria": "75+",
-   "agendamentos": 50416,
-   "faltas": 9815,
+   "agendamentos": 49454,
+   "faltas": 9646,
    "taxa_falta_pct": 19.5
   }
  ],
  "por_risco": [
   {
    "categoria": "VERMELHO",
-   "agendamentos": 10887,
-   "faltas": 2226,
-   "taxa_falta_pct": 20.4
+   "agendamentos": 11072,
+   "faltas": 2273,
+   "taxa_falta_pct": 20.5
   },
   {
    "categoria": "AMARELO",
-   "agendamentos": 28561,
-   "faltas": 7245,
-   "taxa_falta_pct": 25.4
+   "agendamentos": 28715,
+   "faltas": 7248,
+   "taxa_falta_pct": 25.2
   },
   {
    "categoria": "VERDE",
-   "agendamentos": 32546,
-   "faltas": 8472,
-   "taxa_falta_pct": 26.0
+   "agendamentos": 32130,
+   "faltas": 8370,
+   "taxa_falta_pct": 26.1
   },
   {
    "categoria": "AZUL",
-   "agendamentos": 289662,
-   "faltas": 63874,
+   "agendamentos": 282933,
+   "faltas": 62494,
    "taxa_falta_pct": 22.1
   }
  ],
  "por_tipo_vaga": [
   {
    "categoria": "PRIMEIRA VEZ",
-   "agendamentos": 315850,
-   "faltas": 75034,
+   "agendamentos": 308815,
+   "faltas": 73384,
    "taxa_falta_pct": 23.8
   },
   {
    "categoria": "RETORNO",
-   "agendamentos": 45806,
-   "faltas": 6783,
-   "taxa_falta_pct": 14.8
+   "agendamentos": 46035,
+   "faltas": 7001,
+   "taxa_falta_pct": 15.2
   }
  ],
  "por_sexo": [
   {
    "categoria": "FEMININO",
-   "agendamentos": 232273,
-   "faltas": 52499,
+   "agendamentos": 227930,
+   "faltas": 51613,
    "taxa_falta_pct": 22.6
   },
   {
    "categoria": "MASCULINO",
-   "agendamentos": 129383,
-   "faltas": 29318,
+   "agendamentos": 126920,
+   "faltas": 28772,
    "taxa_falta_pct": 22.7
   }
  ]

@@ -39,17 +39,19 @@ Os padrões da base foram definidos com ordens de grandeza **públicas**, como a
 - especialidades com mais faltas;
 - jovens faltando mais;
 - pacientes de primeira vez faltando mais que os de retorno;
-- pacientes com um "hábito" individual de faltar.
+- pacientes com um "hábito" individual de faltar;
+- casos graves (vermelho) atendidos mais rápido que os eletivos (azul);
+- ginecologia e mamografia só para pacientes do sexo feminino.
 
 | Indicador (base fictícia) | Resultado |
 |---|---|
-| Agendamentos que terminaram em **falta** | **81.817** (22,6%) |
-| Especialidades com mais faltas | Ultrassonografia **32,8%** · Nutrição **31,0%** · Dermatologia **29,9%** · Psicologia **28,8%** |
-| Especialidades com menos faltas | Oftalmologia **13,4%** · Fisioterapia **14,8%** |
-| Faltas na **primeira vez** × no **retorno** | **23,8%** × 14,8% |
-| Faixa etária que mais falta | **15–29 anos (29,5%)**. Acima de 60 anos, cerca de 19% |
+| Agendamentos que terminaram em **falta** | **80.385** (22,7%) |
+| Especialidades com mais faltas | Ultrassonografia **32,8%** · Nutrição **31,1%** · Dermatologia **30,0%** · Psicologia **28,9%** |
+| Especialidades com menos faltas | Oftalmologia **13,4%** · Fisioterapia **14,7%** |
+| Faltas na **primeira vez** × no **retorno** | **23,8%** × 15,2% |
+| Faixa etária que mais falta | **15–29 anos (29,7%)**. Acima de 60 anos, cerca de 19% |
 | Solicitações classificadas como **AZUL** (menor risco) | **80,1%**: a classificação pouco diferencia os casos mais graves |
-| Fila na data de referência | **8.835** aguardando, **6.056 (69%) fora do prazo** do risco |
+| Fila na data de referência (05/01/2026) | **17.827** aguardando, **1.008 (6%) fora do prazo**. Os casos vermelhos esperam 13 dias na mediana; os pedidos azuis antigos são os que ficam esquecidos |
 
 ## 3. A solução
 
@@ -101,7 +103,7 @@ O modelo foi treinado com agendamentos de **2023–2024** e testado em **2025**,
 
 ## 5. Impacto esperado
 
-> Numa rede com 1 em cada 5 vagas perdidas, evitar 1 em cada 4 faltas devolve à fila **5% de todas as consultas**, **sem contratar novos profissionais**. Na base fictícia, isso daria **cerca de 6.800 atendimentos a mais por ano**.
+> Numa rede com 1 em cada 5 vagas perdidas, evitar 1 em cada 4 faltas devolve à fila **5% de todas as consultas**, **sem contratar novos profissionais**. Na base fictícia, isso daria **cerca de 6.700 atendimentos a mais por ano**.
 
 | Quem | Como o VezCerta ajuda |
 |---|---|

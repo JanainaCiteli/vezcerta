@@ -27,26 +27,26 @@ SEMENTE = 2026
 N_PACIENTES = 140_000
 INICIO = datetime(2023, 1, 1)
 FIM = datetime(2025, 12, 31)
-EXTRACAO = datetime(2026, 11, 30)
+EXTRACAO = datetime(2026, 1, 5)   # data de referência da fila
 
 # especialidade: (peso na demanda, taxa base de falta, tipo, [procedimentos fictícios])
 ESPECIALIDADES = {
     "OFTALMOLOGIA":         (14, 0.11, "CONSULTA", ["CONSULTA EM OFTALMOLOGIA - GERAL", "CONSULTA EM OFTALMOLOGIA - RETINA"]),
     "FISIOTERAPIA":         (12, 0.12, "CONSULTA", ["SESSÃO DE FISIOTERAPIA - ORTOPÉDICA", "SESSÃO DE FISIOTERAPIA - NEUROLÓGICA"]),
-    "ULTRASSONOGRAFIA":     (8,  0.31, "EXAME",    ["ULTRASSONOGRAFIA DE ABDOME TOTAL", "ULTRASSONOGRAFIA OBSTÉTRICA"]),
+    "ULTRASSONOGRAFIA":     (8,  0.31, "EXAME",    ["ULTRASSONOGRAFIA DE ABDOME TOTAL", "ULTRASSONOGRAFIA DE TIREOIDE"]),
     "DERMATOLOGIA":         (5,  0.27, "CONSULTA", ["CONSULTA EM DERMATOLOGIA - GERAL"]),
-    "PSICOLOGIA":           (6,  0.26, "CONSULTA", ["ATENDIMENTO EM PSICOLOGIA - ADULTO", "ATENDIMENTO EM PSICOLOGIA - INFANTIL"]),
+    "PSICOLOGIA":           (6,  0.26, "CONSULTA", ["ATENDIMENTO EM PSICOLOGIA - INDIVIDUAL", "ATENDIMENTO EM PSICOLOGIA - FAMILIAR"]),
     "NUTRIÇÃO":             (4,  0.29, "CONSULTA", ["CONSULTA EM NUTRIÇÃO"]),
     "CARDIOLOGIA":          (5,  0.17, "CONSULTA", ["CONSULTA EM CARDIOLOGIA - GERAL"]),
     "ENDOCRINOLOGIA":       (4,  0.20, "CONSULTA", ["CONSULTA EM ENDOCRINOLOGIA - DIABETES"]),
     "ORTOPEDIA":            (6,  0.21, "CONSULTA", ["CONSULTA EM ORTOPEDIA - JOELHO", "CONSULTA EM ORTOPEDIA - COLUNA"]),
     "GINECOLOGIA":          (4,  0.23, "CONSULTA", ["CONSULTA EM GINECOLOGIA - GERAL"]),
-    "NEUROLOGIA":           (3,  0.20, "CONSULTA", ["CONSULTA EM NEUROLOGIA - ADULTO"]),
+    "NEUROLOGIA":           (3,  0.20, "CONSULTA", ["CONSULTA EM NEUROLOGIA - GERAL"]),
     "UROLOGIA":             (3,  0.19, "CONSULTA", ["CONSULTA EM UROLOGIA - GERAL"]),
-    "PSIQUIATRIA":          (3,  0.22, "CONSULTA", ["CONSULTA EM PSIQUIATRIA - ADULTO"]),
+    "PSIQUIATRIA":          (3,  0.22, "CONSULTA", ["CONSULTA EM PSIQUIATRIA - GERAL"]),
     "ODONTOLOGIA":          (4,  0.22, "CONSULTA", ["CONSULTA EM ODONTOLOGIA - ENDODONTIA"]),
     "OTORRINOLARINGOLOGIA": (2,  0.21, "CONSULTA", ["CONSULTA EM OTORRINOLARINGOLOGIA"]),
-    "MAMOGRAFIA":           (3,  0.24, "EXAME",    ["MAMOGRAFIA BILATERAL DE RASTREAMENTO"]),
+    "MAMOGRAFIA":           (3,  0.24, "EXAME",    ["MAMOGRAFIA BILATERAL"]),
     "CIRURGIA":             (3,  0.16, "CIRURGIA", ["AVALIAÇÃO PARA CIRURGIA GERAL", "AVALIAÇÃO PARA CIRURGIA VASCULAR"]),
     "REABILITAÇÃO":         (4,  0.17, "CONSULTA", ["REABILITAÇÃO AUDITIVA", "REABILITAÇÃO INTELECTUAL"]),
 }
@@ -97,6 +97,13 @@ def main():
     data_sol = data_sol + (rng.integers(7 * 3600, 18 * 3600, n) * 1_000_000).astype("timedelta64[us]")
     esp_i = rng.choice(len(esp_nomes), n, p=esp_peso)
     risco_i = rng.choice(len(RISCOS), n, p=PESO_RISCO)
+    # coerência clínica: ginecologia e mamografia só para pacientes do sexo feminino a partir de 15 anos
+    # (mamografia a partir de 30); os demais casos sorteados vão para urologia/ultrassonografia
+    fem = sexo[idx] == "FEMININO"
+    fx = faixa_i[idx]
+    i_gine, i_mamo = esp_nomes.index("GINECOLOGIA"), esp_nomes.index("MAMOGRAFIA")
+    esp_i = np.where((esp_i == i_gine) & ~(fem & (fx >= 1)), esp_nomes.index("UROLOGIA"), esp_i)
+    esp_i = np.where((esp_i == i_mamo) & ~(fem & (fx >= 2)), esp_nomes.index("ULTRASSONOGRAFIA"), esp_i)
 
     df = pl.DataFrame({
         "pac": idx, "paciente_id": pid[idx], "paciente_sexo": sexo[idx],
@@ -131,8 +138,11 @@ def main():
     status = np.where(sorte < 0.08, "AGENDAMENTO / PENDENTE CONFIRMAÇÃO / EXECUTANTE", status)
     status = np.where((sorte >= 0.08) & (sorte < 0.11), "AGENDAMENTO / CANCELADO / SOLICITANTE", status)
     status = np.where((sorte >= 0.11) & (sorte < 0.125), "SOLICITAÇÃO / CANCELADA / SOLICITANTE", status)
-    # solicitações ainda na fila (mais comuns entre as recentes)
-    na_fila = (sorte >= 0.125) & (sorte < 0.125 + np.where(dias_ate_extracao < 500, 0.05, 0.012))
+    # solicitações ainda na fila: a chance de ainda estar esperando cai com o tempo,
+    # e cai muito mais rápido para os casos graves (a regulação atende primeiro quem é mais grave)
+    TAU_FILA = np.array([140.0, 70.0, 30.0, 10.0])[df["risco_i"].to_numpy()]   # AZUL, VERDE, AMARELO, VERMELHO (ordem de RISCOS)
+    PESO_FILA = np.array([0.25, 0.4, 0.5, 0.6])[df["risco_i"].to_numpy()]
+    na_fila = rng.random(len(df)) < PESO_FILA * np.exp(-np.maximum(dias_ate_extracao, 0) / TAU_FILA)
     sub = rng.random(len(df))
     status = np.where(na_fila & (sub < 0.25), "SOLICITAÇÃO / PENDENTE / REGULADOR", status)
     status = np.where(na_fila & (sub >= 0.25) & (sub < 0.55), "SOLICITAÇÃO / REENVIADA / REGULADOR", status)

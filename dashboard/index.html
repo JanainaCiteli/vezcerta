@@ -22,9 +22,9 @@
     --amarelo: #f2a600;
     --verde: #008a17;
     --azul: #257de0;
-    --critical: #dc3c3d;
-    --warning: #fbb315;
-    --good: #0aac23;
+    --falta-alto: #5b2a86;
+    --falta-medio: #a786d0;
+    --falta-baixo: #ebe3f6;
     --success-text: #006c10;
     --brand: #0e3d7e;
     --font: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -92,9 +92,9 @@
   .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .nivel { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-  .nivel.ALTO { background: var(--critical); color: #fff; }
-  .nivel.MÉDIO { background: var(--warning); color: #0b0b0b; }
-  .nivel.BAIXO { background: var(--good); color: #fff; }
+  .nivel.ALTO { background: var(--falta-alto); color: #fff; }
+  .nivel.MÉDIO { background: var(--falta-medio); color: #1e0d33; }
+  .nivel.BAIXO { background: var(--falta-baixo); color: #3d2160; }
 
   .tt { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
         box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px; font-size: 12px; z-index: 10; display: none; max-width: 260px; }
@@ -128,6 +128,12 @@
   .passos .ir { display: block; margin-top: 8px; color: var(--brand); font-weight: 600; font-size: 13px; }
   .teste li { margin: 6px 0; }
   code { background: #f1f1f1; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  .proposta { color: var(--ink) !important; font-size: 16px; margin: 14px 0 0 !important; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 16px; }
+  .btn { display: inline-block; background: var(--brand); color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; padding: 10px 16px; border: 1px solid var(--brand); }
+  .btn:hover { filter: brightness(1.15); }
+  .btn.sec { background: var(--surface); color: var(--brand); }
+  .legenda-falta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 10px; }
   .aviso { background: #fff8e1; border-bottom: 1px solid #f2d27a; color: #4a3b00; font-size: 13px; }
   .aviso .wrap { padding-top: 8px; padding-bottom: 8px; }
   footer { margin-top: 40px; padding: 24px 0 40px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 13px; }
@@ -142,11 +148,12 @@
       <a href="#fila">Fila</a>
       <a href="#simulador">Simulador</a>
       <a href="#como">Como funciona</a>
+      <a href="#avaliar">Para avaliar</a>
     </nav>
     <span class="api-status off" id="apiStatus">verificando API…</span>
   </div>
 </header>
-<div class="aviso" role="note"><div class="wrap">⚠️ <b>Dados 100% fictícios</b>, gerados por script para demonstração: nenhum nome, CPF ou informação de saúde real. O VezCerta é uma ferramenta de apoio à gestão da regulação: não faz diagnóstico e não substitui a avaliação de um profissional de saúde.</div></div>
+<div class="aviso" role="note"><div class="wrap">⚠️ <b>Dados 100% fictícios</b>: nenhuma pessoa real · Ferramenta de apoio à gestão: <b>não faz diagnóstico e não substitui um profissional de saúde</b>.</div></div>
 
 <main class="wrap">
   <section>
@@ -155,6 +162,12 @@
         <h1>Uma em cada cinco consultas com especialista é perdida por falta do paciente</h1>
         <div class="hero-num" id="heroNum">–</div>
         <p id="heroTxt"></p>
+        <p class="proposta">O <b>VezCerta</b> prevê quais agendamentos têm mais chance de falta, para confirmar por WhatsApp ou SMS e repassar a vaga, e ordena a fila pela gravidade de cada paciente.</p>
+        <div class="ctas">
+          <a class="btn" href="#simulador">Testar o simulador</a>
+          <a class="btn sec" href="#fila">Ver a fila de prioridade</a>
+          <a href="#avaliar">Roteiro para avaliar →</a>
+        </div>
       </div>
       <div class="grid g2" id="tiles"></div>
     </div>
@@ -223,6 +236,8 @@
     <div class="card" style="margin-top:16px">
       <h3>Primeiros 100 da fila</h3>
       <p class="fonte">Sem identificação de pacientes · situação na data de referência</p>
+      <div class="legenda-falta fonte"><span><b>Risco clínico:</b> cor do círculo</span><span><b>Chance de falta:</b>
+        <span class="nivel ALTO">▲ Alto</span> <span class="nivel MÉDIO">◆ Médio</span> <span class="nivel BAIXO">● Baixo</span></span></div>
       <div class="scroll" id="tbFila"></div>
     </div>
   </section>
@@ -266,7 +281,7 @@
       <li><a href="#simulador"><b>Previsão de faltas</b><br>Para cada agendamento, a API calcula a chance de falta e explica os fatores que mais pesam.<span class="ir">Testar no simulador →</span></a></li>
       <li><a href="#fila"><b>Ação</b><br>Alto risco de falta recebe confirmação por WhatsApp ou SMS. Sem resposta, a vaga vai para o próximo da fila de prioridade.<span class="ir">Ver a fila →</span></a></li>
     </ol>
-    <div class="card" style="margin-top:16px">
+    <div class="card" id="avaliar" style="margin-top:16px;scroll-margin-top:84px">
       <h3>Para avaliar: teste você mesmo</h3>
       <ol class="teste">
         <li><b>Simulador:</b> no <a href="#simulador">simulador</a>, troque a especialidade para <i>Oftalmologia</i>, o tipo de vaga para <i>Retorno</i> e as faltas anteriores para 0, e veja a chance de falta cair.</li>
@@ -421,7 +436,7 @@
     });
     if (o.ref != null) {
       svg.append(s("line", { x1: esq, x2: W - dir, y1: y(o.ref), y2: y(o.ref), stroke: cor("--ink-2"), "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
-      const rl = s("text", { x: esq + 6, y: y(o.ref) - 6, "text-anchor": "start", class: "lbl-forte" }); rl.textContent = o.refRot; svg.append(rl);
+      o.refTxt = s("text", { x: W - dir - 4, y: y(o.ref) + 16, "text-anchor": "end", class: "lbl-forte halo" }); o.refTxt.textContent = o.refRot;
     }
     const pts = dados.map((d, i) => `${x(i)},${y(d.v)}`).join(" ");
     svg.append(s("polygon", { points: `${x(0)},${base} ${pts} ${x(dados.length - 1)},${base}`, fill: cor("--series-wash") }));
@@ -430,6 +445,7 @@
     svg.append(s("circle", { cx: x(dados.length - 1), cy: y(ult.v), r: 4, fill: cor("--series"), stroke: cor("--surface"), "stroke-width": 2 }));
     const cross = s("line", { y1: topo, y2: base, stroke: cor("--axis"), visibility: "hidden" });
     const dot = s("circle", { r: 4, fill: cor("--series"), stroke: cor("--surface"), "stroke-width": 2, visibility: "hidden" });
+    if (o.refTxt) svg.append(o.refTxt);
     svg.append(cross, dot);
     const hit = s("rect", { x: esq, y: topo, width: W - esq - dir, height: base - topo, fill: "transparent" });
     hit.addEventListener("mousemove", (ev) => {
@@ -458,7 +474,7 @@
     { l: "Atendimentos a mais por ano", v: "≈ " + nf(I.atendimentos_recuperaveis_ano_25pct), n: "se 1 em cada 4 faltas for evitada, sem novos médicos" },
     { l: "Fila fora do prazo", v: nf(I.fila_fora_do_prazo), n: `de ${nf(I.fila_total)} solicitações aguardando (${pct(100 * I.fila_fora_do_prazo / I.fila_total, 0)})` },
     { l: "Classificados como azul", v: pct(I.pct_risco_azul), n: "a triagem quase não diferencia quem é mais grave" },
-    { l: "Agendamentos sem confirmação", v: compacto(I.agendamentos_sem_confirmacao), n: "sem registro se o paciente compareceu" },
+    { l: "Faltas nos 20% de maior risco", v: pct(D.modelo.metricas.top20_captura_faltas_pct, 0), n: "o modelo indica quem confirmar primeiro" },
   ];
   $("tiles").innerHTML = tiles.map((t) => `<div class="card tile"><div class="lbl">${t.l}</div><div class="val">${t.v}</div><div class="nota">${t.n}</div></div>`).join("");
   $("rodapeDados").textContent = `Dados 100% fictícios, gerados por script: agendamentos simulados de ${I.periodo_inicio.split("-").reverse().join("/")} a ${I.periodo_fim.split("-").reverse().join("/")} ` +
@@ -481,7 +497,7 @@
     barrasH("chVaga", F.por_tipo_vaga.map((o) => ({ rot: titulo(o.categoria), v: o.taxa_falta_pct, o })), {
       fmt: (v) => pct(v), fmtEixo: (v) => nf(v) + "%", ticks: [0, 10, 20, 30], max: 30, tt: ttFaltas, rotW: 110, aria: "Taxa de falta por tipo de vaga" });
     const ev = D.evolucao;
-    const maxSol = Math.ceil(Math.max(...ev.map((e) => e.solicitacoes)) / 50000) * 50000;
+    const maxSol = Math.ceil(Math.max(...ev.map((e) => e.solicitacoes)) / 5000) * 5000;
     linha("chSol", ev.map((e) => ({ rot: e.mes, v: e.solicitacoes, o: e })), {
       max: maxSol, ticks: [0, maxSol / 2, maxSol], fmtEixo: (v) => v >= 1000 ? nf(v / 1000) + " mil" : nf(v),
       tt: (d) => `<b>${d.rot.split("-").reverse().join("/")}</b>${nf(d.v)} solicitações`, aria: "Solicitações por mês" });
@@ -505,7 +521,9 @@
   // ---------- fila
   const FL = D.fila;
   $("filaSub").innerHTML = `Na data de referência (${FL.data_referencia.split("-").reverse().join("/")}), <b>${nf(FL.total_na_fila)}</b> solicitações aguardavam
-    regulação ou vaga, e <b>${nf(FL.fora_do_prazo)}</b> já tinham passado do prazo máximo do seu risco.`;
+    regulação ou vaga, e <b>${nf(FL.fora_do_prazo)}</b> já tinham passado do prazo máximo do seu risco.
+    ${(() => { const v = FL.resumo_por_risco.find((r) => r.risco === "VERMELHO"), az = FL.resumo_por_risco.find((r) => r.risco === "AZUL");
+      return v && az ? `Os casos vermelhos esperam, na mediana, ${nf(v.mediana_dias_espera)} dias; já pedidos azuis e verdes antigos ficam esquecidos, e o índice traz esses casos de volta ao topo.` : ""; })()}`;
   $("riscoResumo").innerHTML = FL.resumo_por_risco.map((r) => {
     const fora = r.fora_do_prazo, dentro = r.na_fila - fora;
     return `<div class="risco-linha" title="${titulo(r.risco)}: ${nf(fora)} fora do prazo de ${nf(r.na_fila)}">
@@ -561,7 +579,7 @@
   }
 
   function mostrarResultado(r, origem) {
-    const p = r.probabilidade_falta, cores = { "ALTO": cor("--critical"), "MÉDIO": cor("--warning"), "BAIXO": cor("--good") };
+    const p = r.probabilidade_falta, cores = { "ALTO": cor("--falta-alto"), "MÉDIO": cor("--falta-medio"), "BAIXO": "#c9b6e4" };
     $("resSim").style.display = "block";
     $("resProb").textContent = pct(100 * p, 0);
     $("resNivel").className = "nivel " + r.nivel_risco_falta;

@@ -2,253 +2,253 @@
  {
   "mes": "2023-01",
   "solicitacoes": 1355,
-  "agendamentos_com_desfecho": 1158,
-  "faltas": 267,
+  "agendamentos_com_desfecho": 1170,
+  "faltas": 270,
   "taxa_falta_pct": 23.1
  },
  {
   "mes": "2023-02",
   "solicitacoes": 2519,
-  "agendamentos_com_desfecho": 2141,
-  "faltas": 524,
-  "taxa_falta_pct": 24.5
+  "agendamentos_com_desfecho": 2178,
+  "faltas": 532,
+  "taxa_falta_pct": 24.4
  },
  {
   "mes": "2023-03",
   "solicitacoes": 3859,
-  "agendamentos_com_desfecho": 3323,
-  "faltas": 758,
-  "taxa_falta_pct": 22.8
+  "agendamentos_com_desfecho": 3355,
+  "faltas": 775,
+  "taxa_falta_pct": 23.1
  },
  {
   "mes": "2023-04",
   "solicitacoes": 4429,
-  "agendamentos_com_desfecho": 3808,
-  "faltas": 914,
+  "agendamentos_com_desfecho": 3847,
+  "faltas": 923,
   "taxa_falta_pct": 24.0
  },
  {
   "mes": "2023-05",
   "solicitacoes": 5528,
-  "agendamentos_com_desfecho": 4735,
-  "faltas": 1127,
+  "agendamentos_com_desfecho": 4801,
+  "faltas": 1143,
   "taxa_falta_pct": 23.8
  },
  {
   "mes": "2023-06",
   "solicitacoes": 6043,
-  "agendamentos_com_desfecho": 5188,
-  "faltas": 1214,
-  "taxa_falta_pct": 23.4
+  "agendamentos_com_desfecho": 5268,
+  "faltas": 1241,
+  "taxa_falta_pct": 23.6
  },
  {
   "mes": "2023-07",
   "solicitacoes": 6852,
-  "agendamentos_com_desfecho": 5955,
-  "faltas": 1400,
+  "agendamentos_com_desfecho": 6033,
+  "faltas": 1416,
   "taxa_falta_pct": 23.5
  },
  {
   "mes": "2023-08",
   "solicitacoes": 7446,
-  "agendamentos_com_desfecho": 6418,
-  "faltas": 1504,
+  "agendamentos_com_desfecho": 6494,
+  "faltas": 1518,
   "taxa_falta_pct": 23.4
  },
  {
   "mes": "2023-09",
   "solicitacoes": 7918,
-  "agendamentos_com_desfecho": 6866,
-  "faltas": 1618,
+  "agendamentos_com_desfecho": 6952,
+  "faltas": 1640,
   "taxa_falta_pct": 23.6
  },
  {
   "mes": "2023-10",
   "solicitacoes": 8492,
-  "agendamentos_com_desfecho": 7351,
-  "faltas": 1668,
+  "agendamentos_com_desfecho": 7444,
+  "faltas": 1688,
   "taxa_falta_pct": 22.7
  },
  {
   "mes": "2023-11",
   "solicitacoes": 8845,
-  "agendamentos_com_desfecho": 7646,
-  "faltas": 1837,
-  "taxa_falta_pct": 24.0
+  "agendamentos_com_desfecho": 7743,
+  "faltas": 1865,
+  "taxa_falta_pct": 24.1
  },
  {
   "mes": "2023-12",
   "solicitacoes": 9737,
-  "agendamentos_com_desfecho": 8382,
-  "faltas": 1893,
-  "taxa_falta_pct": 22.6
+  "agendamentos_com_desfecho": 8480,
+  "faltas": 1931,
+  "taxa_falta_pct": 22.8
  },
  {
   "mes": "2024-01",
   "solicitacoes": 10117,
-  "agendamentos_com_desfecho": 8783,
-  "faltas": 2007,
+  "agendamentos_com_desfecho": 8908,
+  "faltas": 2038,
   "taxa_falta_pct": 22.9
  },
  {
   "mes": "2024-02",
   "solicitacoes": 9954,
-  "agendamentos_com_desfecho": 8639,
-  "faltas": 1973,
-  "taxa_falta_pct": 22.8
+  "agendamentos_com_desfecho": 8737,
+  "faltas": 1999,
+  "taxa_falta_pct": 22.9
  },
  {
   "mes": "2024-03",
   "solicitacoes": 10914,
-  "agendamentos_com_desfecho": 9448,
-  "faltas": 2165,
-  "taxa_falta_pct": 22.9
+  "agendamentos_com_desfecho": 9561,
+  "faltas": 2204,
+  "taxa_falta_pct": 23.1
  },
  {
   "mes": "2024-04",
   "solicitacoes": 11305,
-  "agendamentos_com_desfecho": 9747,
-  "faltas": 2162,
-  "taxa_falta_pct": 22.2
+  "agendamentos_com_desfecho": 9864,
+  "faltas": 2195,
+  "taxa_falta_pct": 22.3
  },
  {
   "mes": "2024-05",
   "solicitacoes": 11927,
-  "agendamentos_com_desfecho": 10332,
-  "faltas": 2369,
+  "agendamentos_com_desfecho": 10423,
+  "faltas": 2392,
   "taxa_falta_pct": 22.9
  },
  {
   "mes": "2024-06",
   "solicitacoes": 12218,
-  "agendamentos_com_desfecho": 10551,
-  "faltas": 2465,
+  "agendamentos_com_desfecho": 10664,
+  "faltas": 2495,
   "taxa_falta_pct": 23.4
  },
  {
   "mes": "2024-07",
   "solicitacoes": 12803,
-  "agendamentos_com_desfecho": 11065,
-  "faltas": 2454,
-  "taxa_falta_pct": 22.2
+  "agendamentos_com_desfecho": 11169,
+  "faltas": 2487,
+  "taxa_falta_pct": 22.3
  },
  {
   "mes": "2024-08",
   "solicitacoes": 13188,
-  "agendamentos_com_desfecho": 11327,
-  "faltas": 2543,
+  "agendamentos_com_desfecho": 11430,
+  "faltas": 2570,
   "taxa_falta_pct": 22.5
  },
  {
   "mes": "2024-09",
   "solicitacoes": 13326,
-  "agendamentos_com_desfecho": 11532,
-  "faltas": 2657,
+  "agendamentos_com_desfecho": 11607,
+  "faltas": 2671,
   "taxa_falta_pct": 23.0
  },
  {
   "mes": "2024-10",
   "solicitacoes": 13763,
-  "agendamentos_com_desfecho": 11869,
-  "faltas": 2644,
-  "taxa_falta_pct": 22.3
+  "agendamentos_com_desfecho": 11911,
+  "faltas": 2642,
+  "taxa_falta_pct": 22.2
  },
  {
   "mes": "2024-11",
   "solicitacoes": 13940,
-  "agendamentos_com_desfecho": 12004,
-  "faltas": 2777,
+  "agendamentos_com_desfecho": 12022,
+  "faltas": 2780,
   "taxa_falta_pct": 23.1
  },
  {
   "mes": "2024-12",
   "solicitacoes": 14853,
-  "agendamentos_com_desfecho": 12817,
-  "faltas": 2921,
-  "taxa_falta_pct": 22.8
+  "agendamentos_com_desfecho": 12853,
+  "faltas": 2913,
+  "taxa_falta_pct": 22.7
  },
  {
   "mes": "2025-01",
   "solicitacoes": 15259,
-  "agendamentos_com_desfecho": 13162,
-  "faltas": 2952,
+  "agendamentos_com_desfecho": 13167,
+  "faltas": 2954,
   "taxa_falta_pct": 22.4
  },
  {
   "mes": "2025-02",
   "solicitacoes": 14196,
-  "agendamentos_com_desfecho": 12229,
-  "faltas": 2744,
-  "taxa_falta_pct": 22.4
+  "agendamentos_com_desfecho": 12167,
+  "faltas": 2733,
+  "taxa_falta_pct": 22.5
  },
  {
   "mes": "2025-03",
   "solicitacoes": 16071,
-  "agendamentos_com_desfecho": 13834,
-  "faltas": 3089,
+  "agendamentos_com_desfecho": 13684,
+  "faltas": 3058,
   "taxa_falta_pct": 22.3
  },
  {
   "mes": "2025-04",
   "solicitacoes": 15764,
-  "agendamentos_com_desfecho": 13600,
-  "faltas": 3087,
+  "agendamentos_com_desfecho": 13393,
+  "faltas": 3037,
   "taxa_falta_pct": 22.7
  },
  {
   "mes": "2025-05",
   "solicitacoes": 16672,
-  "agendamentos_com_desfecho": 14402,
-  "faltas": 3115,
+  "agendamentos_com_desfecho": 14003,
+  "faltas": 3025,
   "taxa_falta_pct": 21.6
  },
  {
   "mes": "2025-06",
   "solicitacoes": 16343,
-  "agendamentos_com_desfecho": 13990,
-  "faltas": 3128,
-  "taxa_falta_pct": 22.4
+  "agendamentos_com_desfecho": 13507,
+  "faltas": 3017,
+  "taxa_falta_pct": 22.3
  },
  {
   "mes": "2025-07",
   "solicitacoes": 17329,
-  "agendamentos_com_desfecho": 14692,
-  "faltas": 3343,
+  "agendamentos_com_desfecho": 14314,
+  "faltas": 3263,
   "taxa_falta_pct": 22.8
  },
  {
   "mes": "2025-08",
   "solicitacoes": 17758,
-  "agendamentos_com_desfecho": 14606,
-  "faltas": 3192,
-  "taxa_falta_pct": 21.9
+  "agendamentos_com_desfecho": 14233,
+  "faltas": 3103,
+  "taxa_falta_pct": 21.8
  },
  {
   "mes": "2025-09",
   "solicitacoes": 17516,
-  "agendamentos_com_desfecho": 14463,
-  "faltas": 3230,
-  "taxa_falta_pct": 22.3
+  "agendamentos_com_desfecho": 13724,
+  "faltas": 3039,
+  "taxa_falta_pct": 22.1
  },
  {
   "mes": "2025-10",
   "solicitacoes": 18548,
-  "agendamentos_com_desfecho": 15266,
-  "faltas": 3413,
-  "taxa_falta_pct": 22.4
+  "agendamentos_com_desfecho": 14052,
+  "faltas": 3165,
+  "taxa_falta_pct": 22.5
  },
  {
   "mes": "2025-11",
   "solicitacoes": 18071,
-  "agendamentos_com_desfecho": 14851,
-  "faltas": 3238,
-  "taxa_falta_pct": 21.8
+  "agendamentos_com_desfecho": 13030,
+  "faltas": 2868,
+  "taxa_falta_pct": 22.0
  },
  {
   "mes": "2025-12",
   "solicitacoes": 18664,
-  "agendamentos_com_desfecho": 15476,
-  "faltas": 3425,
+  "agendamentos_com_desfecho": 12662,
+  "faltas": 2795,
   "taxa_falta_pct": 22.1
  }
 ]

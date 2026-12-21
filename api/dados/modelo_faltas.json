@@ -1,87 +1,87 @@
 {
  "nome": "VezCerta - previsão de falta em agendamento",
  "tipo": "regressao_logistica",
- "treinado_em": "2026-12-21T20:14:39",
+ "treinado_em": "2026-12-21T20:45:39",
  "dados_treino": "agendamentos fictícios solicitados em 2023–2024",
  "dados_teste": "agendamentos fictícios solicitados em 2025",
  "periodo_treino": "2023–2024",
  "ano_teste": 2025,
  "metricas": {
-  "auc": 0.66,
-  "auc_modelo_arvores_referencia": 0.658,
+  "auc": 0.661,
+  "auc_modelo_arvores_referencia": 0.659,
   "taxa_falta_geral_pct": 22.3,
-  "top20_captura_faltas_pct": 33.9,
-  "top20_taxa_falta_pct": 37.7
+  "top20_captura_faltas_pct": 34.0,
+  "top20_taxa_falta_pct": 37.9
  },
  "limiares": {
-  "alto": 0.2963,
-  "medio": 0.2097
+  "alto": 0.2959,
+  "medio": 0.21
  },
- "intercepto": -0.42898,
+ "intercepto": -0.42986,
  "categoricas": {
   "especialidade": {
-   "CARDIOLOGIA": -0.19179,
-   "CIRURGIA": -0.2638,
-   "DERMATOLOGIA": 0.34812,
-   "ENDOCRINOLOGIA": -0.06086,
-   "FISIOTERAPIA": -0.53945,
-   "GINECOLOGIA": 0.12743,
-   "MAMOGRAFIA": -0.11872,
-   "NEUROLOGIA": -0.06544,
-   "NUTRIÇÃO": 0.41473,
-   "ODONTOLOGIA": 0.1199,
-   "OFTALMOLOGIA": -0.6507,
-   "ORTOPEDIA": 0.05528,
-   "OTORRINOLARINGOLOGIA": 0.05357,
-   "PSICOLOGIA": 0.28853,
-   "PSIQUIATRIA": 0.12819,
-   "REABILITAÇÃO": -0.18329,
-   "ULTRASSONOGRAFIA": 0.1873,
-   "UROLOGIA": -0.07722
+   "CARDIOLOGIA": -0.18923,
+   "CIRURGIA": -0.26485,
+   "DERMATOLOGIA": 0.34595,
+   "ENDOCRINOLOGIA": -0.0663,
+   "FISIOTERAPIA": -0.54248,
+   "GINECOLOGIA": 0.13239,
+   "MAMOGRAFIA": -0.09333,
+   "NEUROLOGIA": -0.06849,
+   "NUTRIÇÃO": 0.41163,
+   "ODONTOLOGIA": 0.12449,
+   "OFTALMOLOGIA": -0.65773,
+   "ORTOPEDIA": 0.05623,
+   "OTORRINOLARINGOLOGIA": 0.05988,
+   "PSICOLOGIA": 0.28659,
+   "PSIQUIATRIA": 0.12857,
+   "REABILITAÇÃO": -0.184,
+   "ULTRASSONOGRAFIA": 0.16772,
+   "UROLOGIA": -0.07597
   },
   "procedimento_tipo": {
-   "CIRURGIA": -0.2638,
-   "CONSULTA": -0.233,
-   "EXAME": 0.06858
+   "CIRURGIA": -0.26485,
+   "CONSULTA": -0.23845,
+   "EXAME": 0.0744
   },
   "risco": {
-   "AMARELO": 0.0119,
-   "AZUL": -0.18939,
-   "VERDE": 0.03029,
-   "VERMELHO": -0.28102
+   "AMARELO": 0.01142,
+   "AZUL": -0.18356,
+   "VERDE": 0.03695,
+   "VERMELHO": -0.29373
   },
   "faixa_etaria": {
-   "0-14": -0.01145,
-   "15-29": 0.22433,
-   "30-44": 0.09694,
-   "45-59": -0.08847,
-   "60-74": -0.3359,
-   "75+": -0.31367
+   "0-14": -0.01084,
+   "15-29": 0.22711,
+   "30-44": 0.09388,
+   "45-59": -0.08453,
+   "60-74": -0.33681,
+   "75+": -0.31771
   },
   "sexo": {
-   "FEMININO": -0.21797,
-   "MASCULINO": -0.21025
+   "FEMININO": -0.21947,
+   "MASCULINO": -0.20944
   },
   "tipo_vaga": {
-   "PRIMEIRA VEZ": 0.00857,
-   "RETORNO": -0.43679
+   "PRIMEIRA VEZ": 0.0131,
+   "RETORNO": -0.44201
   }
  },
  "numericas": {
   "hist_agendamentos_log": {
-   "peso": -0.02654,
-   "media": 0.471888,
-   "desvio": 0.555598
+   "peso": -0.02319,
+   "media": 0.475538,
+   "desvio": 0.557698
   },
   "hist_taxa_falta": {
-   "peso": 0.22056,
-   "media": 0.198726,
-   "desvio": 0.103859
+   "peso": 0.21932,
+   "media": 0.198943,
+   "desvio": 0.104237
   },
   "hist_primeira_vez": {
-   "peso": 0.01103,
-   "media": 0.523584,
-   "desvio": 0.499445
+   "peso": 0.01384,
+   "media": 0.521108,
+   "desvio": 0.499556
   }
  },
  "suavizacao_taxa": {
@@ -103,39 +103,39 @@
  "importancia": [
   {
    "variavel": "Especialidade",
-   "efeito": 1.065
+   "efeito": 1.069
   },
   {
    "variavel": "Taxa de faltas anteriores",
-   "efeito": 0.775
+   "efeito": 0.768
   },
   {
    "variavel": "Faixa etária",
-   "efeito": 0.56
+   "efeito": 0.564
   },
   {
    "variavel": "Tipo de vaga",
-   "efeito": 0.445
+   "efeito": 0.455
   },
   {
    "variavel": "Tipo de procedimento",
-   "efeito": 0.332
+   "efeito": 0.339
   },
   {
    "variavel": "Classificação de risco",
-   "efeito": 0.311
+   "efeito": 0.331
   },
   {
    "variavel": "Nº de agendamentos anteriores",
-   "efeito": 0.077
+   "efeito": 0.067
   },
   {
    "variavel": "Primeiro agendamento no sistema",
-   "efeito": 0.022
+   "efeito": 0.028
   },
   {
    "variavel": "Sexo",
-   "efeito": 0.008
+   "efeito": 0.01
   }
  ]
 }
