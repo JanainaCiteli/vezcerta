@@ -473,7 +473,7 @@
   const tiles = [
     { l: "Atendimentos a mais por ano", v: "≈ " + nf(I.atendimentos_recuperaveis_ano_25pct), n: "se 1 em cada 4 faltas for evitada, sem novos médicos" },
     { l: "Fila fora do prazo", v: nf(I.fila_fora_do_prazo), n: `de ${nf(I.fila_total)} solicitações aguardando (${pct(100 * I.fila_fora_do_prazo / I.fila_total, 0)})` },
-    { l: "Classificados como azul", v: pct(I.pct_risco_azul), n: "a triagem quase não diferencia quem é mais grave" },
+    { l: "Pedidos eletivos (azul)", v: pct(I.pct_risco_azul), n: "proporção de pedidos eletivos na base fictícia" },
     { l: "Faltas nos 20% de maior risco", v: pct(D.modelo.metricas.top20_captura_faltas_pct, 0), n: "o modelo indica quem confirmar primeiro" },
   ];
   $("tiles").innerHTML = tiles.map((t) => `<div class="card tile"><div class="lbl">${t.l}</div><div class="val">${t.v}</div><div class="nota">${t.n}</div></div>`).join("");
